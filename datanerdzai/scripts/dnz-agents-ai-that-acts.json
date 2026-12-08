@@ -22,7 +22,8 @@
     {
       "text": "An AI chatbot can write your travel plan. But can it book your tickets?",
       "visual": {
-        "type": "hook"
+        "type": "hook",
+        "media": "agents/ag-02-chatting-on-phone.mp4"
       },
       "emphasis": [
         "plan.",
@@ -33,7 +34,8 @@
     {
       "text": "That's the difference between AI that talks, and AI that acts.",
       "visual": {
-        "type": "versus"
+        "type": "versus",
+        "media": "agents/ag-09b-digital-screens-animation.mp4"
       },
       "emphasis": [
         "talks,",
@@ -44,7 +46,8 @@
       "text": "Meet Priya. She needs a Chennai to Bangalore trip.",
       "visual": {
         "type": "chat",
-        "step": 0
+        "step": 0,
+        "media": "agents/ag-01b-indian-woman-at-desk.mp4"
       },
       "emphasis": [
         "Priya."
@@ -64,7 +67,8 @@
     {
       "text": "Then? Priya opens eight tabs, compares prices, books, pays, and sets reminders herself.",
       "visual": {
-        "type": "tabs"
+        "type": "tabs",
+        "media": "agents/ag-03-busy-laptop-screen.mp4"
       },
       "emphasis": [
         "eight",
@@ -74,7 +78,8 @@
     {
       "text": "The AI only talked. It couldn't act.",
       "visual": {
-        "type": "advice"
+        "type": "advice",
+        "media": "agents/ag-04-stressed-at-computer.mp4"
       },
       "emphasis": [
         "talked.",
@@ -85,7 +90,8 @@
       "text": "This is why AI agents came.",
       "visual": {
         "type": "tct",
-        "step": 0
+        "step": 0,
+        "media": "agents/ag-09-ai-data-screens.mp4"
       },
       "emphasis": [
         "agents"
@@ -95,7 +101,8 @@
       "text": "An AI agent doesn't just answer. It plans, uses tools, and completes the task.",
       "visual": {
         "type": "tct",
-        "step": 1
+        "step": 1,
+        "media": "agents/ag-10-automated-machine.mp4"
       },
       "emphasis": [
         "plans,",
@@ -107,7 +114,8 @@
       "text": "Priya says one line: book me the cheapest Friday trip.",
       "visual": {
         "type": "workflow",
-        "step": 0
+        "step": 0,
+        "media": "agents/ag-01-woman-planning-on-laptop.mp4"
       },
       "emphasis": [
         "cheapest",
@@ -118,7 +126,8 @@
       "text": "The agent searches flights, compares prices, books the ticket, adds it to her calendar, and emails the hotel.",
       "visual": {
         "type": "workflow",
-        "step": 1
+        "step": 1,
+        "media": "agents/ag-05-plane-takeoff.mp4"
       },
       "emphasis": [
         "searches",
@@ -130,7 +139,8 @@
       "text": "Without agents, AI stays a smart assistant that still needs you for every step.",
       "visual": {
         "type": "manual",
-        "step": 0
+        "step": 0,
+        "media": "agents/ag-12-paperwork-frustration.mp4"
       },
       "emphasis": [
         "every",
@@ -150,7 +160,8 @@
     {
       "text": "And since agents can act, they also need safety rules, or one wrong action can cost real money.",
       "visual": {
-        "type": "safety"
+        "type": "safety",
+        "media": "agents/ag-13-security-hacker.mp4"
       },
       "emphasis": [
         "safety",
@@ -161,7 +172,8 @@
     {
       "text": "Chatbots answer. Agents get things done.",
       "visual": {
-        "type": "compare"
+        "type": "compare",
+        "media": "agents/ag-14-city-highway-dusk.mp4"
       },
       "emphasis": [
         "answer.",
@@ -172,7 +184,8 @@
       "text": "Follow us to learn how they're built.",
       "visual": {
         "type": "cta",
-        "kind": "fss"
+        "kind": "fss",
+        "media": "agents/ag-08b-typing-on-laptop.mp4"
       },
       "emphasis": [
         "Follow",

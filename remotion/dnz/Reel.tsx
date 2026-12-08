@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {AbsoluteFill, Audio, Img, Loop, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import {Field3D, Logo3D} from './three';
 import {Line, Timeline} from '../types';
 import {Background, Bug, Captions, Transition} from './chrome';
@@ -24,7 +24,9 @@ const Footage: React.FC<{src: string; dur: number; dim?: number}> = ({src, dur, 
   const fade = interpolate(frame, [0, 10, dur - 10, dur], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill style={{opacity: fade}}>
-      <OffthreadVideo src={staticFile(`dnz-stock/${src}`)} muted style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z})`, filter: 'contrast(1.06) saturate(0.8) brightness(0.92)'}} />
+      <Loop durationInFrames={236}>
+        <OffthreadVideo src={staticFile(`dnz-stock/${src}`)} muted style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z})`, filter: 'contrast(1.06) saturate(0.8) brightness(0.92)'}} />
+      </Loop>
       <AbsoluteFill style={{background: `rgba(20,20,20,${dim})`}} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(20,20,20,0.85) 0%, rgba(20,20,20,0) 22%, rgba(20,20,20,0) 55%, rgba(20,20,20,0.92) 78%, rgba(20,20,20,0.96) 100%)'}} />
       <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(251,70,37,0.10), transparent 50%)', mixBlendMode: 'screen'}} />
@@ -177,15 +179,23 @@ export const Reel: React.FC<ReelProps> = ({id, timeline}) => {
     <AbsoluteFill style={{background: C.bg}}>
       <AbsoluteFill style={{transform: `scale(${zoom})`}}>
         <Field3D variant={meta.music} dim={0.5} />
-        {segs.map((s, i) => {
-          const media = s.lines.map((l) => (typeof l.visual === 'string' ? undefined : (l.visual as any).media)).find(Boolean);
-          const dur = Math.max(1, s.to - s.from);
-          return media ? (
-            <Sequence key={'m' + i} from={Math.max(0, s.from - 6)} durationInFrames={dur + 12}>
-              <Footage src={media} dur={dur + 12} dim={s.type === 'hook' ? 0.35 : 0.55} />
-            </Sequence>
-          ) : null;
-        })}
+        {(() => {
+          // Footage is set per line: each clip runs from its line until the next clip (or the end card).
+          const cues = lines
+            .filter((l) => l !== contactLine)
+            .map((l) => ({l, media: typeof l.visual === 'string' ? undefined : ((l.visual as any).media as string | undefined)}))
+            .filter((c) => c.media);
+          return cues.map((c, i) => {
+            const from = Math.max(0, Math.round(c.l.start * fps) - 9);
+            const to = i + 1 < cues.length ? Math.round(cues[i + 1].l.start * fps) - 9 + 10 : outroFrom + 8;
+            const dur = Math.max(1, to - from);
+            return c.media === 'none' ? null : (
+              <Sequence key={'m' + i} from={from} durationInFrames={dur}>
+                <Footage src={c.media!} dur={dur} dim={c.l === lines[0] ? 0.38 : 0.55} />
+              </Sequence>
+            );
+          });
+        })()}
         {segs.map((s, i) => {
           const Scene = s.type === 'hook' ? null : SCENES[s.type];
           const dur = Math.max(1, s.to - s.from);

@@ -97,7 +97,8 @@
     {
       "text": "Marks open the door. Skills walk you through it.",
       "visual": {
-        "type": "door"
+        "type": "door",
+        "media": "none"
       },
       "emphasis": [
         "door.",

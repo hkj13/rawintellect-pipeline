@@ -1,0 +1,26 @@
+Extra reel | AI that talks vs AI that acts (69 s)
+Audience tag: AI explained
+
+OPENING LINE (spoken and shown as subtitles)
+An AI chatbot can write your travel plan. But can it book your tickets?
+
+COVER TEXT
+AI THAT TALKS VS AI THAT ACTS
+
+CAPTION
+Chatbots answer. Agents get things done. 🤖➡️✅
+
+A chatbot gives Priya a nice list of flights and hotels. Then she still opens 8 tabs, compares, books, pays and sets reminders herself.
+An AI agent plans, uses tools and completes the task: search, compare, book, add to calendar, email the hotel.
+
+But agents that can act also need safety rules. One wrong action can cost real money.
+
+Save this, share it with a friend who's learning AI, and comment "AGENT" to learn how one is built 👇
+
+#DatanerdzAI #AIAgents #GenerativeAI #AgenticAI #LearnAI #TechExplained
+
+FIRST / PINNED COMMENT
+Comment AGENT and we'll explain how to build your first AI agent 🛠️
+
+VOICE-OVER (English, af_heart)
+An AI chatbot can write your travel plan. But can it book your tickets? That's the difference between AI that talks, and AI that acts. Meet Priya. She needs a Chennai to Bangalore trip. She asks a normal AI chatbot. It gives a nice list of flights and hotels. Then? Priya opens eight tabs, compares prices, books, pays, and sets reminders herself. The AI only talked. It couldn't act. This is why AI agents came. An AI agent doesn't just answer. It plans, uses tools, and completes the task. Priya says one line: book me the cheapest Friday trip. The agent searches flights, compares prices, books the ticket, adds it to her calendar, and emails the hotel. Without agents, AI stays a smart assistant that still needs you for every step. Every repeated task, like reports, emails and testing, stays manual. And since agents can act, they also need safety rules, or one wrong action can cost real money. Chatbots answer. Agents get things done. Follow us to learn how they're built. Comment AGENT, and we'll explain how to build one.
