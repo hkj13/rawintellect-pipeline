@@ -4,6 +4,7 @@ import React from 'react';
 import {AbsoluteFill, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import {C, Card, F, Kicker, Seg, Sfx, at, currentLine, ease, pop, wordTime} from './kit';
 import {Icon} from './icons';
+import {AGENT_SCENES, FollowSaveShare} from './scenes_agents';
 
 type P = {seg: Seg};
 const useT = () => {
@@ -165,13 +166,16 @@ const Cta: React.FC<P & {style: string}> = ({seg}) => {
             <H size={52}>{tapped ? 'Following' : 'Follow'}</H>
           </div>
         </Card>
-        <div style={{position: 'absolute', left: cx - 300, top: cy - 300, width: 90, height: 90, borderRadius: 45, background: 'rgba(255,255,255,0.9)', boxShadow: '0 0 0 12px rgba(255,255,255,0.25)', transform: `scale(${press})`, opacity: ease(f, 0, 6)}} />
+        <svg width={72} height={100} viewBox="0 0 18 25" style={{position: 'absolute', left: cx - 180, top: cy + 110, transform: `scale(${press})`, transformOrigin: 'top left', opacity: ease(f, 0, 6), filter: 'drop-shadow(0 6px 10px rgba(0,0,0,0.5))'}}>
+          <path d="M1 1 L1 19 L5.5 14.8 L8.6 22 L11.6 20.7 L8.5 13.6 L14.5 13.6 Z" fill="#fff" stroke="#111" strokeWidth={1.3} strokeLinejoin="round" />
+        </svg>
         <Sfx name="whoosh" from={0} vol={0.3} />
         <Sfx name="click" from={tap} vol={0.6} />
         <Sfx name="success" from={tap + 2} vol={0.3} />
       </Stage>
     );
   }
+  if (d.kind === 'fss') return <FollowSaveShare seg={seg} />;
   if (d.kind === 'follow2') {
     const flip = 16;
     const q = pop(f, fps, flip, {damping: 9, stiffness: 220});
@@ -1067,4 +1071,5 @@ export const SCENES: Record<string, React.FC<any>> = {
   bridge: Bridge,
   audience: Audience,
   counter: Counter,
+  ...AGENT_SCENES,
 };

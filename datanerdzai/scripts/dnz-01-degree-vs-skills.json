@@ -105,8 +105,7 @@
       ]
     },
     {
-      "text": "Follow DatanerdzAI for weekly career tips.",
-      "say": "Follow Data nerds A I for weekly career tips.",
+      "text": "Follow us for weekly career tips.",
       "visual": {
         "type": "cta",
         "kind": "follow",
@@ -114,7 +113,8 @@
         "media": "r1/r1-05-presenting-meeting-room.mp4"
       },
       "emphasis": [
-        "DatanerdzAI"
+        "Follow",
+        "us"
       ]
     }
   ],

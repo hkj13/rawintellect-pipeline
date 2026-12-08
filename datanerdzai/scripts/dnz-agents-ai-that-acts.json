@@ -1,0 +1,194 @@
+{
+  "id": "dnz-agents-ai-that-acts",
+  "title": "AI that talks vs AI that acts",
+  "format": "reel",
+  "voice": "af_heart",
+  "speed": 1.04,
+  "gap": 0.3,
+  "meta": {
+    "hookStyle": "scan",
+    "music": "tech",
+    "outro": "chevron",
+    "cover": "AI THAT TALKS VS AI THAT ACTS",
+    "coverHi": [
+      "TALKS",
+      "ACTS"
+    ],
+    "bg": "grid",
+    "tag": "AI explained",
+    "date": "Extra"
+  },
+  "lines": [
+    {
+      "text": "An AI chatbot can write your travel plan. But can it book your tickets?",
+      "visual": {
+        "type": "hook"
+      },
+      "emphasis": [
+        "plan.",
+        "book"
+      ],
+      "pause": 0.2
+    },
+    {
+      "text": "That's the difference between AI that talks, and AI that acts.",
+      "visual": {
+        "type": "versus"
+      },
+      "emphasis": [
+        "talks,",
+        "acts."
+      ]
+    },
+    {
+      "text": "Meet Priya. She needs a Chennai to Bangalore trip.",
+      "visual": {
+        "type": "chat",
+        "step": 0
+      },
+      "emphasis": [
+        "Priya."
+      ]
+    },
+    {
+      "text": "She asks a normal AI chatbot. It gives a nice list of flights and hotels.",
+      "visual": {
+        "type": "chat",
+        "step": 1
+      },
+      "emphasis": [
+        "chatbot.",
+        "list"
+      ]
+    },
+    {
+      "text": "Then? Priya opens eight tabs, compares prices, books, pays, and sets reminders herself.",
+      "visual": {
+        "type": "tabs"
+      },
+      "emphasis": [
+        "eight",
+        "herself."
+      ]
+    },
+    {
+      "text": "The AI only talked. It couldn't act.",
+      "visual": {
+        "type": "advice"
+      },
+      "emphasis": [
+        "talked.",
+        "act."
+      ]
+    },
+    {
+      "text": "This is why AI agents came.",
+      "visual": {
+        "type": "tct",
+        "step": 0
+      },
+      "emphasis": [
+        "agents"
+      ]
+    },
+    {
+      "text": "An AI agent doesn't just answer. It plans, uses tools, and completes the task.",
+      "visual": {
+        "type": "tct",
+        "step": 1
+      },
+      "emphasis": [
+        "plans,",
+        "tools,",
+        "completes"
+      ]
+    },
+    {
+      "text": "Priya says one line: book me the cheapest Friday trip.",
+      "visual": {
+        "type": "workflow",
+        "step": 0
+      },
+      "emphasis": [
+        "cheapest",
+        "Friday"
+      ]
+    },
+    {
+      "text": "The agent searches flights, compares prices, books the ticket, adds it to her calendar, and emails the hotel.",
+      "visual": {
+        "type": "workflow",
+        "step": 1
+      },
+      "emphasis": [
+        "searches",
+        "books",
+        "emails"
+      ]
+    },
+    {
+      "text": "Without agents, AI stays a smart assistant that still needs you for every step.",
+      "visual": {
+        "type": "manual",
+        "step": 0
+      },
+      "emphasis": [
+        "every",
+        "step."
+      ]
+    },
+    {
+      "text": "Every repeated task, like reports, emails and testing, stays manual.",
+      "visual": {
+        "type": "manual",
+        "step": 1
+      },
+      "emphasis": [
+        "manual."
+      ]
+    },
+    {
+      "text": "And since agents can act, they also need safety rules, or one wrong action can cost real money.",
+      "visual": {
+        "type": "safety"
+      },
+      "emphasis": [
+        "safety",
+        "rules,",
+        "money."
+      ]
+    },
+    {
+      "text": "Chatbots answer. Agents get things done.",
+      "visual": {
+        "type": "compare"
+      },
+      "emphasis": [
+        "answer.",
+        "done."
+      ]
+    },
+    {
+      "text": "Follow us to learn how they're built.",
+      "visual": {
+        "type": "cta",
+        "kind": "fss"
+      },
+      "emphasis": [
+        "Follow",
+        "us"
+      ]
+    },
+    {
+      "text": "Comment AGENT, and we'll explain how to build one.",
+      "visual": {
+        "type": "cta",
+        "kind": "comment",
+        "word": "AGENT"
+      },
+      "emphasis": [
+        "AGENT,"
+      ]
+    }
+  ]
+}

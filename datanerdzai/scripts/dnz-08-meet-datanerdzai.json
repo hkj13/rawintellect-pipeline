@@ -23,13 +23,12 @@
   },
   "lines": [
     {
-      "text": "Theory alone isn't enough. Meet DatanerdzAI.",
-      "say": "Theory alone isn't enough. Meet Data nerds A I.",
+      "text": "Theory alone isn't enough. That's where we come in.",
       "visual": {
         "type": "hook"
       },
       "emphasis": [
-        "DatanerdzAI."
+        "enough."
       ],
       "pause": 0.3
     },
@@ -77,13 +76,13 @@
       ]
     },
     {
-      "text": "Visit datanerdzai.com, or message us on WhatsApp.",
-      "say": "Visit Data nerds A I dot com, or message us on WhatsApp.",
+      "text": "Visit our website, or message us on WhatsApp.",
       "visual": {
         "type": "contact"
       },
       "emphasis": [
-        "datanerdzai.com,"
+        "website,",
+        "WhatsApp."
       ]
     }
   ],
