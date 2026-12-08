@@ -1,0 +1,94 @@
+{
+  "id": "dnz-03-rejection-is-feedback",
+  "title": "Rejected? You're not weak",
+  "format": "reel",
+  "voice": "af_heart",
+  "speed": 1.08,
+  "meta": {
+    "hook": "Interview la reject aanaa, neenga weak nu artham illa.",
+    "hookStyle": "glitch",
+    "music": "emotive",
+    "outro": "chevron",
+    "cover": "REJECTION = FEEDBACK",
+    "bg": "noise",
+    "date": "Thu 10 Dec",
+    "tag": "Mindset",
+    "hookHi": [
+      "reject",
+      "weak"
+    ],
+    "coverHi": [
+      "FEEDBACK"
+    ]
+  },
+  "lines": [
+    {
+      "text": "Rejected in an interview? That doesn't mean you're weak.",
+      "visual": {
+        "type": "hook"
+      },
+      "emphasis": [
+        "weak."
+      ],
+      "pause": 0.5
+    },
+    {
+      "text": "Every rejection points to one gap.",
+      "visual": {
+        "type": "stamp",
+        "word": "REJECTED"
+      },
+      "emphasis": [
+        "gap."
+      ]
+    },
+    {
+      "text": "Find it. Fix it. Try again.",
+      "visual": {
+        "type": "loop",
+        "items": [
+          "Find",
+          "Fix",
+          "Retry"
+        ]
+      },
+      "emphasis": [
+        "Find",
+        "Fix",
+        "again."
+      ]
+    },
+    {
+      "text": "The people who get hired are often the ones who kept going, not the ones who never failed.",
+      "visual": {
+        "type": "graph"
+      },
+      "emphasis": [
+        "kept",
+        "going,"
+      ]
+    },
+    {
+      "text": "Rejection is just feedback.",
+      "visual": {
+        "type": "morph",
+        "from_": "REJECTION",
+        "to": "FEEDBACK"
+      },
+      "emphasis": [
+        "feedback."
+      ]
+    },
+    {
+      "text": "Save this for your next interview.",
+      "visual": {
+        "type": "cta",
+        "kind": "save",
+        "label": "Save for your next interview"
+      },
+      "emphasis": [
+        "Save"
+      ]
+    }
+  ]
+}

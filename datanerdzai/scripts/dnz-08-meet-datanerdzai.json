@@ -1,0 +1,90 @@
+{
+  "id": "dnz-08-meet-datanerdzai",
+  "title": "Meet DatanerdzAI",
+  "format": "reel",
+  "voice": "af_heart",
+  "speed": 1.12,
+  "meta": {
+    "hook": "Theory mattum podhuma? Meet DatanerdzAI.",
+    "hookStyle": "logo",
+    "music": "cinematic",
+    "outro": "final",
+    "cover": "BRIDGING STUDENTS AND INDUSTRY",
+    "bg": "grid",
+    "date": "Tue 15 Dec",
+    "tag": "Who we are",
+    "hookHi": [
+      "Theory"
+    ],
+    "coverHi": [
+      "STUDENTS",
+      "INDUSTRY"
+    ]
+  },
+  "lines": [
+    {
+      "text": "Theory alone isn't enough. Meet DatanerdzAI.",
+      "say": "Theory alone isn't enough. Meet Data nerds A I.",
+      "visual": {
+        "type": "hook"
+      },
+      "emphasis": [
+        "DatanerdzAI."
+      ],
+      "pause": 0.4
+    },
+    {
+      "text": "Colleges teach theory. Industry asks for tools, speed and proof.",
+      "visual": {
+        "type": "gap"
+      },
+      "emphasis": [
+        "theory.",
+        "proof."
+      ]
+    },
+    {
+      "text": "We bridge that gap with project-based training in data, AI and testing.",
+      "visual": {
+        "type": "bridge"
+      },
+      "emphasis": [
+        "bridge",
+        "project-based"
+      ]
+    },
+    {
+      "text": "For students, professionals and business teams. Online, or at our Chennai and Pondicherry centres.",
+      "visual": {
+        "type": "audience"
+      },
+      "emphasis": [
+        "students,",
+        "professionals",
+        "teams."
+      ]
+    },
+    {
+      "text": "Seven thousand plus learners trained.",
+      "visual": {
+        "type": "counter",
+        "value": 7000,
+        "label": "learners trained"
+      },
+      "emphasis": [
+        "Seven",
+        "thousand"
+      ]
+    },
+    {
+      "text": "Visit datanerdzai.com, or message us on WhatsApp.",
+      "say": "Visit Data nerds A I dot com, or message us on WhatsApp.",
+      "visual": {
+        "type": "contact"
+      },
+      "emphasis": [
+        "datanerdzai.com,"
+      ]
+    }
+  ]
+}

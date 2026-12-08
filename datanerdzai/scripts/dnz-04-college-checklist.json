@@ -1,0 +1,106 @@
+{
+  "id": "dnz-04-college-checklist",
+  "title": "5 questions before you choose a college",
+  "format": "reel",
+  "voice": "af_heart",
+  "speed": 1.08,
+  "meta": {
+    "hook": "12th mudichutinga? College choose pannum munnadi itha check pannunga.",
+    "hookStyle": "rise",
+    "music": "pop",
+    "outro": "split",
+    "cover": "5 QUESTIONS BEFORE YOU JOIN A COLLEGE",
+    "bg": "dots",
+    "date": "Fri 11 Dec",
+    "tag": "12th students",
+    "hookHi": [
+      "12th",
+      "check"
+    ],
+    "coverHi": [
+      "5",
+      "QUESTIONS"
+    ]
+  },
+  "lines": [
+    {
+      "text": "Finished twelfth? Ask these five questions before you choose a college.",
+      "visual": {
+        "type": "hook"
+      },
+      "emphasis": [
+        "five",
+        "questions"
+      ]
+    },
+    {
+      "text": "Does the syllabus match today's industry?",
+      "visual": {
+        "type": "checklist",
+        "n": 0,
+        "items": [
+          "Syllabus matches industry?",
+          "Labs real and used?",
+          "Faculty with industry experience?",
+          "Internships and exposure?",
+          "Students build projects?"
+        ]
+      },
+      "emphasis": [
+        "industry?"
+      ]
+    },
+    {
+      "text": "Are the labs real, and actually used?",
+      "visual": {
+        "type": "checklist",
+        "n": 1
+      },
+      "emphasis": [
+        "labs"
+      ]
+    },
+    {
+      "text": "Has the faculty worked in industry?",
+      "visual": {
+        "type": "checklist",
+        "n": 2
+      },
+      "emphasis": [
+        "faculty"
+      ]
+    },
+    {
+      "text": "Do students get internships and industry exposure?",
+      "visual": {
+        "type": "checklist",
+        "n": 3
+      },
+      "emphasis": [
+        "internships"
+      ]
+    },
+    {
+      "text": "Do they build real projects?",
+      "visual": {
+        "type": "checklist",
+        "n": 4
+      },
+      "emphasis": [
+        "projects?"
+      ]
+    },
+    {
+      "text": "Brochures sell. Questions reveal. Share this with a twelfth student.",
+      "say": "Brochures sell. Questions reveal. Share this with a twelfth standard student.",
+      "visual": {
+        "type": "brochure"
+      },
+      "emphasis": [
+        "Questions",
+        "reveal.",
+        "Share"
+      ]
+    }
+  ]
+}

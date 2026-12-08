@@ -1,0 +1,104 @@
+{
+  "id": "dnz-05-resume-six-seconds",
+  "title": "Why recruiters skip your resume",
+  "format": "reel",
+  "voice": "af_heart",
+  "speed": 1.08,
+  "meta": {
+    "hook": "Ungal resume ah recruiter 6 seconds la reject pannuvaanga. Why?",
+    "hookStyle": "timer",
+    "music": "ticking",
+    "outro": "wipe2",
+    "cover": "1 PAGE. 2 PROJECTS. 1 CLEAR HEADLINE.",
+    "bg": "grid2",
+    "date": "Sat 12 Dec",
+    "tag": "Placement prep",
+    "hookHi": [
+      "6",
+      "seconds",
+      "Why"
+    ],
+    "coverHi": [
+      "1",
+      "2"
+    ]
+  },
+  "lines": [
+    {
+      "text": "Recruiters may skim your resume for just six or seven seconds. Here's why yours gets skipped.",
+      "visual": {
+        "type": "hook"
+      },
+      "emphasis": [
+        "six",
+        "seconds."
+      ]
+    },
+    {
+      "text": "Mistake one: two long pages and zero projects.",
+      "visual": {
+        "type": "resume",
+        "mistake": 0
+      },
+      "emphasis": [
+        "zero",
+        "projects."
+      ]
+    },
+    {
+      "text": "Mistake two: no links to your work.",
+      "visual": {
+        "type": "resume",
+        "mistake": 1
+      },
+      "emphasis": [
+        "links"
+      ]
+    },
+    {
+      "text": "Mistake three: a LinkedIn profile with no headline.",
+      "visual": {
+        "type": "profile"
+      },
+      "emphasis": [
+        "headline."
+      ]
+    },
+    {
+      "text": "The fix: one page, two projects, one clear headline.",
+      "visual": {
+        "type": "fix",
+        "items": [
+          [
+            "1",
+            "page"
+          ],
+          [
+            "2",
+            "projects"
+          ],
+          [
+            "1",
+            "clear headline"
+          ]
+        ]
+      },
+      "emphasis": [
+        "one",
+        "two",
+        "clear"
+      ]
+    },
+    {
+      "text": "Follow for more placement tips.",
+      "visual": {
+        "type": "cta",
+        "kind": "follow2",
+        "label": "More placement tips"
+      },
+      "emphasis": [
+        "Follow"
+      ]
+    }
+  ]
+}

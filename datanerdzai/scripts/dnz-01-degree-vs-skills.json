@@ -1,0 +1,117 @@
+{
+  "id": "dnz-01-degree-vs-skills",
+  "title": "Your degree alone won't get you hired",
+  "format": "reel",
+  "voice": "af_heart",
+  "speed": 1.08,
+  "meta": {
+    "hook": "College mudichathum job kedaikum nu nenaikireengala?",
+    "hookStyle": "slam",
+    "music": "house",
+    "outro": "wipe",
+    "cover": "3 THINGS COMPANIES CHECK",
+    "bg": "grid",
+    "date": "Tue 8 Dec",
+    "tag": "Students",
+    "hookHi": [
+      "job"
+    ],
+    "coverHi": [
+      "3",
+      "CHECK"
+    ]
+  },
+  "lines": [
+    {
+      "text": "Think your degree alone will get you hired?",
+      "visual": {
+        "type": "hook"
+      },
+      "emphasis": [
+        "degree",
+        "alone"
+      ],
+      "pause": 1.0
+    },
+    {
+      "text": "Here's what companies actually check.",
+      "visual": {
+        "type": "title",
+        "kicker": "Not just marks",
+        "title": "WHAT COMPANIES CHECK"
+      },
+      "emphasis": [
+        "actually"
+      ]
+    },
+    {
+      "text": "One. Skills in real tools.",
+      "visual": {
+        "type": "cards3",
+        "active": 0,
+        "items": [
+          [
+            "01",
+            "Skills",
+            "in real tools"
+          ],
+          [
+            "02",
+            "Projects",
+            "you have built"
+          ],
+          [
+            "03",
+            "Communication",
+            "clear and confident"
+          ]
+        ]
+      },
+      "emphasis": [
+        "Skills"
+      ]
+    },
+    {
+      "text": "Two. Projects you've actually built.",
+      "visual": {
+        "type": "cards3",
+        "active": 1
+      },
+      "emphasis": [
+        "Projects"
+      ]
+    },
+    {
+      "text": "Three. How clearly you communicate.",
+      "visual": {
+        "type": "cards3",
+        "active": 2
+      },
+      "emphasis": [
+        "communicate."
+      ]
+    },
+    {
+      "text": "Marks open the door. Skills walk you through it.",
+      "visual": {
+        "type": "door"
+      },
+      "emphasis": [
+        "door.",
+        "Skills"
+      ]
+    },
+    {
+      "text": "Follow DatanerdzAI for weekly career tips.",
+      "say": "Follow Data nerds A I for weekly career tips.",
+      "visual": {
+        "type": "cta",
+        "kind": "follow",
+        "label": "Weekly career tips"
+      },
+      "emphasis": [
+        "DatanerdzAI"
+      ]
+    }
+  ]
+}

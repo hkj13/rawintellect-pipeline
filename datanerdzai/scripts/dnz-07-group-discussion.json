@@ -1,0 +1,103 @@
+{
+  "id": "dnz-07-group-discussion",
+  "title": "Scared of group discussions? Try this",
+  "format": "reel",
+  "voice": "af_heart",
+  "speed": 1.08,
+  "meta": {
+    "hook": "Group discussion na bayama? Itha try pannunga.",
+    "hookStyle": "bubbles",
+    "music": "lofi",
+    "outro": "chevron2",
+    "cover": "SPEAK EARLY. LISTEN. SUMMARISE.",
+    "bg": "soft",
+    "date": "Mon 14 Dec",
+    "tag": "Confidence",
+    "hookHi": [
+      "bayama"
+    ],
+    "coverHi": [
+      "SPEAK",
+      "SUMMARISE."
+    ]
+  },
+  "lines": [
+    {
+      "text": "Scared of group discussions? Try this.",
+      "visual": {
+        "type": "hook"
+      },
+      "emphasis": [
+        "Scared"
+      ],
+      "pause": 0.9
+    },
+    {
+      "text": "Speak early, even with one short point.",
+      "visual": {
+        "type": "table",
+        "tip": 0,
+        "tips": [
+          "Speak early",
+          "Listen, then build",
+          "Close with a summary"
+        ]
+      },
+      "emphasis": [
+        "early,"
+      ]
+    },
+    {
+      "text": "Listen, then build on what someone else said.",
+      "visual": {
+        "type": "table",
+        "tip": 1
+      },
+      "emphasis": [
+        "Listen,",
+        "build"
+      ]
+    },
+    {
+      "text": "Close with a quick summary.",
+      "visual": {
+        "type": "table",
+        "tip": 2
+      },
+      "emphasis": [
+        "summary."
+      ]
+    },
+    {
+      "text": "It works in team meetings and client pitches too.",
+      "visual": {
+        "type": "pitch"
+      },
+      "emphasis": [
+        "meetings",
+        "pitches"
+      ]
+    },
+    {
+      "text": "Confidence isn't talent. It's practice.",
+      "visual": {
+        "type": "meter"
+      },
+      "emphasis": [
+        "talent.",
+        "practice."
+      ]
+    },
+    {
+      "text": "Tag a friend who needs this.",
+      "visual": {
+        "type": "cta",
+        "kind": "tag",
+        "label": "@your_friend"
+      },
+      "emphasis": [
+        "Tag"
+      ]
+    }
+  ]
+}

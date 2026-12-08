@@ -55,12 +55,14 @@ def main() -> None:
     kokoro = Kokoro(str(models / "kokoro-v1.0.onnx"), str(models / "voices-v1.0.bin"))
     voice = args.voice or script.get("voice", "af_heart")
     speed = script.get("speed", 1.0)
+    lang = script.get("lang", "en-us")
 
     chunks = [np.zeros(int(LEAD_IN_SECONDS * SAMPLE_RATE), dtype=np.float32)]
     t = LEAD_IN_SECONDS
     lines = []
     for i, line in enumerate(script["lines"]):
-        samples, sr = kokoro.create(line["text"], voice=voice, speed=speed, lang="en-us")
+        # "say" lets the voice read a spelling (e.g. a brand name) that differs from the caption.
+        samples, sr = kokoro.create(line.get("say", line["text"]), voice=voice, speed=speed, lang=lang)
         assert sr == SAMPLE_RATE
         samples = trim_silence(samples.astype(np.float32))
         dur = len(samples) / SAMPLE_RATE
@@ -89,6 +91,8 @@ def main() -> None:
         "duration": round(t + 0.6, 3),
         "lines": lines,
     }
+    if "meta" in script:
+        timeline["meta"] = script["meta"]
     (out / "timeline.json").write_text(json.dumps(timeline, indent=2))
     print(f"{script['id']}: {len(lines)} lines, {timeline['duration']}s, voice {voice}")
 

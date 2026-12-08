@@ -1,0 +1,109 @@
+{
+  "id": "dnz-06-skills-in-demand",
+  "title": "Skills companies are paying for now",
+  "format": "reel",
+  "voice": "af_heart",
+  "speed": 1.08,
+  "meta": {
+    "hook": "Ippo market la demand ulla skills enna?",
+    "hookStyle": "scan",
+    "music": "synthwave",
+    "outro": "scale2",
+    "cover": "PICK 1 SKILL. GO DEEP.",
+    "bg": "radar",
+    "date": "Sun 13 Dec",
+    "tag": "Pros & founders",
+    "hookHi": [
+      "demand",
+      "skills"
+    ],
+    "coverHi": [
+      "1",
+      "DEEP."
+    ]
+  },
+  "lines": [
+    {
+      "text": "Which skills are companies paying for right now?",
+      "visual": {
+        "type": "hook"
+      },
+      "emphasis": [
+        "skills",
+        "right",
+        "now?"
+      ],
+      "pause": 0.8
+    },
+    {
+      "text": "Data analytics. AI tools. Software testing. Cloud. Security.",
+      "visual": {
+        "type": "chips",
+        "items": [
+          "Data analytics",
+          "AI tools",
+          "Software testing",
+          "Cloud",
+          "Security"
+        ]
+      },
+      "emphasis": [
+        "Data",
+        "AI",
+        "testing.",
+        "Cloud.",
+        "Security."
+      ]
+    },
+    {
+      "text": "You don't need all five.",
+      "visual": {
+        "type": "chips",
+        "items": [
+          "Data analytics",
+          "AI tools",
+          "Software testing",
+          "Cloud",
+          "Security"
+        ],
+        "cross": true
+      },
+      "emphasis": [
+        "all",
+        "five."
+      ]
+    },
+    {
+      "text": "Pick one. Go deep. Practise on real tools, not just theory.",
+      "visual": {
+        "type": "deep",
+        "skill": "Data analytics"
+      },
+      "emphasis": [
+        "one.",
+        "deep."
+      ]
+    },
+    {
+      "text": "Run a business? Pick one for your team, too.",
+      "visual": {
+        "type": "team"
+      },
+      "emphasis": [
+        "business?",
+        "team,"
+      ]
+    },
+    {
+      "text": "Comment your field, and we'll suggest a skill.",
+      "visual": {
+        "type": "cta",
+        "kind": "stream",
+        "word": "MY FIELD: ..."
+      },
+      "emphasis": [
+        "field,"
+      ]
+    }
+  ]
+}

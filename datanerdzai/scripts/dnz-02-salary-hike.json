@@ -1,0 +1,108 @@
+{
+  "id": "dnz-02-salary-hike",
+  "title": "Want a better package? Do this first",
+  "format": "reel",
+  "voice": "af_heart",
+  "speed": 1.08,
+  "meta": {
+    "hook": "Salary hike venuma? Itha first pannunga.",
+    "hookStyle": "type",
+    "music": "boombap",
+    "outro": "scale",
+    "cover": "BETTER PACKAGE? SKILL. PROOF. NEGOTIATE.",
+    "bg": "lines",
+    "date": "Wed 9 Dec",
+    "tag": "Professionals",
+    "hookHi": [
+      "hike",
+      "first"
+    ],
+    "coverHi": [
+      "SKILL.",
+      "PROOF.",
+      "NEGOTIATE."
+    ]
+  },
+  "lines": [
+    {
+      "text": "Want a better package? Do this first.",
+      "visual": {
+        "type": "hook"
+      },
+      "emphasis": [
+        "better",
+        "first."
+      ],
+      "pause": 0.9
+    },
+    {
+      "text": "Step one. Learn one skill the market pays for, like data, AI or cloud.",
+      "visual": {
+        "type": "stairs",
+        "step": 0,
+        "steps": [
+          [
+            "Skill",
+            "data \u00b7 AI \u00b7 cloud"
+          ],
+          [
+            "Proof",
+            "project or result"
+          ],
+          [
+            "Negotiate",
+            "know the market rate"
+          ]
+        ]
+      },
+      "emphasis": [
+        "skill"
+      ]
+    },
+    {
+      "text": "Step two. Build proof, a project or a result you can show.",
+      "visual": {
+        "type": "stairs",
+        "step": 1
+      },
+      "emphasis": [
+        "proof,"
+      ]
+    },
+    {
+      "text": "Step three. Know the market rate before you negotiate.",
+      "visual": {
+        "type": "stairs",
+        "step": 2
+      },
+      "emphasis": [
+        "negotiate."
+      ]
+    },
+    {
+      "text": "Skill plus proof is your leverage. Business owners, the same works for your team.",
+      "visual": {
+        "type": "equation",
+        "a": "SKILL",
+        "b": "PROOF",
+        "c": "LEVERAGE",
+        "note": "Works for teams too"
+      },
+      "emphasis": [
+        "leverage.",
+        "team."
+      ]
+    },
+    {
+      "text": "Comment UPSKILL and we'll message you.",
+      "visual": {
+        "type": "cta",
+        "kind": "comment",
+        "word": "UPSKILL"
+      },
+      "emphasis": [
+        "UPSKILL"
+      ]
+    }
+  ]
+}
