@@ -3,7 +3,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Word as W} from '../types';
-import {C, F, Meta, Seg, Sfx, ease} from './kit';
+import {C, F, Meta, Seg, ease} from './kit';
 
 const clean = (s: string) => s.replace(/[^\w'+]/g, '').toLowerCase();
 
@@ -81,7 +81,6 @@ export const Hook: React.FC<{meta: Meta; seg: Seg}> = ({meta, seg}) => {
           </span>
         ))}
       </div>
-      <Sfx name={({slam: 'boom_soft', type: 'whoosh', glitch: 'glitch', rise: 'whoosh_low', timer: 'tick', scan: 'shimmer', bubbles: 'pop', logo: 'shimmer'} as Record<string, string>)[s] ?? 'whoosh'} from={0} vol={0.3} />
     </AbsoluteFill>
   );
 };

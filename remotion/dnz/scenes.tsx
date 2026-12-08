@@ -40,8 +40,6 @@ const Title: React.FC<P> = ({seg}) => {
           );
         })}
       </div>
-      <Sfx name="whip" from={0} vol={0.4} />
-      {words.slice(0, 1).map((_: any, i: number) => <Sfx key={i} name="stamp" from={4 + i * 4} vol={0.22} rate={1.2 + i * 0.1} />)}
     </Stage>
   );
 };
@@ -84,8 +82,6 @@ const Cards3: React.FC<P> = ({seg}) => {
           </Card>
         );
       })}
-      {seg.lines.slice(0, 1).map((l, i) => <Sfx key={i} name="whip" from={i === 0 ? 0 : at(l.start, seg.from, fps) - 6} vol={0.35} />)}
-      {seg.lines.slice(0, 1).map((l, i) => <Sfx key={'c' + i} name="check" from={at(l.start, seg.from, fps) + 4} vol={0.4} />)}
     </Stage>
   );
 };

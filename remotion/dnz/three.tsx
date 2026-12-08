@@ -18,6 +18,8 @@ const VARIANTS: Record<string, Variant> = {
   synthwave: {seed: 6, count: 15, spin: 0.9, dolly: 1.3, tilt: 0.15},
   lofi: {seed: 7, count: 10, spin: 0.4, dolly: 0.5, tilt: 0.04},
   cinematic: {seed: 8, count: 13, spin: 0.7, dolly: 1.2, tilt: 0.08},
+  smooth: {seed: 1, count: 12, spin: 0.6, dolly: 0.7, tilt: 0.06},
+  tech: {seed: 9, count: 14, spin: 0.8, dolly: 0.9, tilt: 0.1},
 };
 
 const Shape: React.FC<{i: number; seed: number; frame: number; spin: number}> = ({i, seed, frame, spin}) => {

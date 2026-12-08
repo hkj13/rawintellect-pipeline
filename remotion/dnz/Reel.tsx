@@ -13,7 +13,7 @@ export type ReelProps = {id: string; timeline: ReelTimeline | null};
 
 export const OUTRO_SEC = 3.2;
 const TRANSITIONS: Record<string, string> = {
-  house: 'fade', boombap: 'blur', emotive: 'fade', pop: 'iris', ticking: 'blur', synthwave: 'zoom', lofi: 'fade', cinematic: 'leak',
+  house: 'fade', boombap: 'blur', emotive: 'fade', pop: 'iris', ticking: 'blur', synthwave: 'zoom', lofi: 'fade', cinematic: 'leak', smooth: 'fade', tech: 'blur',
 };
 
 // Full-bleed stock footage behind a scene: slow push-in, graded toward the brand, and dimmed

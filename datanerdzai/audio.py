@@ -239,7 +239,7 @@ def music(style: str, seconds: float) -> np.ndarray:
     drums = np.zeros_like(buf)
     cfg = {
         "house": (122, "am"), "boombap": (90, "dm"), "emotive": (76, "c"), "pop": (112, "c"),
-        "ticking": (128, "fm"), "synthwave": (100, "em"), "lofi": (80, "dm"), "cinematic": (96, "am"),
+        "ticking": (128, "fm"), "synthwave": (100, "em"), "lofi": (80, "dm"), "cinematic": (96, "am"), "smooth": (84, "c"), "tech": (92, "am"),
     }[style]
     bpm, key = cfg
     beat = 60 / bpm
@@ -339,6 +339,19 @@ def music(style: str, seconds: float) -> np.ndarray:
                 place(buf, lp(keys(midi(n), bar), 2000), t0, 0.15)
             place(buf, bass(midi(root - 24), beat * 1.8), t0, 0.4)
             place(buf, bass(midi(root - 24 + 7), beat * 1.5), t0 + 2 * beat, 0.3)
+        elif style == "smooth":
+            # warm pads and a soft sub only: nothing percussive that could sound like an effect
+            place(buf, pad([midi(n) for n in notes] + [midi(notes[1] + 12)], bar + 0.6, 1100, 0.005), t0, 0.32)
+            place(buf, bass(midi(root - 24), bar * 0.95), t0, 0.35)
+            for k in range(8):
+                place(drums, lp(hat(0.03), 7000), t0 + k * beat / 2 + beat / 4, 0.035)
+        elif style == "tech":
+            # steady pulse for explainers: muted bass pulse, airy pad, soft kick on 1 and 3
+            for k in (0, 2):
+                place(drums, lp(kick(0.5, 50), 900), t0 + k * beat, 0.45); sidechain(t0 + k * beat, 0.3)
+            for k in range(8):
+                place(buf, lp(bass(midi(root - 12), beat / 2 * 0.6, "saw", 300), 500), t0 + k * beat / 2, 0.22)
+            place(buf, pad([midi(n + 12) for n in notes], bar + 0.5, 1400, 0.006), t0, 0.2)
         elif style == "cinematic":
             place(buf, pad([midi(n) for n in notes] + [midi(root - 12)], bar + 0.4, 900 + 300 * b, 0.006), t0, 0.28)
             for k in range(4):
