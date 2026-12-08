@@ -3,7 +3,7 @@
   "title": "Skills companies are paying for now",
   "format": "reel",
   "voice": "af_heart",
-  "speed": 1.08,
+  "speed": 0.96,
   "meta": {
     "hook": "Ippo market la demand ulla skills enna?",
     "hookStyle": "scan",
@@ -33,7 +33,7 @@
         "right",
         "now?"
       ],
-      "pause": 0.8
+      "pause": 0.3
     },
     {
       "text": "Data analytics. AI tools. Software testing. Cloud. Security.",
@@ -105,5 +105,6 @@
         "field,"
       ]
     }
-  ]
+  ],
+  "gap": 0.5
 }

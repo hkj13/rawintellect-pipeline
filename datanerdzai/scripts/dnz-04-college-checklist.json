@@ -3,7 +3,7 @@
   "title": "5 questions before you choose a college",
   "format": "reel",
   "voice": "af_heart",
-  "speed": 1.08,
+  "speed": 0.96,
   "meta": {
     "hook": "12th mudichutinga? College choose pannum munnadi itha check pannunga.",
     "hookStyle": "rise",
@@ -31,7 +31,8 @@
       "emphasis": [
         "five",
         "questions"
-      ]
+      ],
+      "pause": 0.3
     },
     {
       "text": "Does the syllabus match today's industry?",
@@ -102,5 +103,6 @@
         "Share"
       ]
     }
-  ]
+  ],
+  "gap": 0.5
 }

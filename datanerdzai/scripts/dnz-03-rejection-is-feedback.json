@@ -3,7 +3,7 @@
   "title": "Rejected? You're not weak",
   "format": "reel",
   "voice": "af_heart",
-  "speed": 1.08,
+  "speed": 0.96,
   "meta": {
     "hook": "Interview la reject aanaa, neenga weak nu artham illa.",
     "hookStyle": "glitch",
@@ -30,7 +30,7 @@
       "emphasis": [
         "weak."
       ],
-      "pause": 0.5
+      "pause": 0.3
     },
     {
       "text": "Every rejection points to one gap.",
@@ -90,5 +90,6 @@
         "Save"
       ]
     }
-  ]
+  ],
+  "gap": 0.5
 }

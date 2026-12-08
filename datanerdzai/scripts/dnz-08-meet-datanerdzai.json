@@ -3,7 +3,7 @@
   "title": "Meet DatanerdzAI",
   "format": "reel",
   "voice": "af_heart",
-  "speed": 1.12,
+  "speed": 0.96,
   "meta": {
     "hook": "Theory mattum podhuma? Meet DatanerdzAI.",
     "hookStyle": "logo",
@@ -31,7 +31,7 @@
       "emphasis": [
         "DatanerdzAI."
       ],
-      "pause": 0.4
+      "pause": 0.3
     },
     {
       "text": "Colleges teach theory. Industry asks for tools, speed and proof.",
@@ -86,5 +86,6 @@
         "datanerdzai.com,"
       ]
     }
-  ]
+  ],
+  "gap": 0.5
 }

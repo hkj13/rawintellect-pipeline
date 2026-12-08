@@ -131,6 +131,8 @@ export const Bug: React.FC<{tag?: string; hidden: number}> = ({tag, hidden}) => 
   const {fps} = useVideoConfig();
   const enter = spring({frame: frame - 6, fps, config: {damping: 16}});
   return (
+    <>
+    <div style={{position: 'absolute', top: 0, left: 0, right: 0, height: 320, background: 'linear-gradient(180deg, rgba(10,10,10,0.7), transparent)', opacity: 1 - hidden}} />
     <div style={{position: 'absolute', top: 150, left: 64, right: 64, display: 'flex', justifyContent: 'space-between', alignItems: 'center', opacity: enter * (1 - hidden)}}>
       <div style={{transform: `translateX(${(1 - enter) * -40}px)`}}>
         <Logo height={50} gap={14} />
@@ -155,6 +157,7 @@ export const Bug: React.FC<{tag?: string; hidden: number}> = ({tag, hidden}) => 
         </div>
       )}
     </div>
+    </>
   );
 };
 
@@ -234,7 +237,7 @@ export const Captions: React.FC<{lines: Line[]; top: number; small?: boolean}> =
 export const Transition: React.FC<{kind: string; at: number}> = ({kind, at}) => {
   const frame = useCurrentFrame();
   const p = frame - at; // frames relative to the cut
-  if (p < -8 || p > 10) return null;
+  if (p < -14 || p > 16) return null;
   if (kind === 'whip') {
     const x = interpolate(p, [-8, 0, 10], [1200, 0, -1200], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
     return <AbsoluteFill style={{background: `linear-gradient(90deg, transparent, rgba(251,70,37,0.85) 45%, rgba(20,20,20,0.95) 55%, transparent)`, transform: `translateX(${x}px) skewX(-15deg)`, width: 1600, left: -260}} />;
@@ -244,20 +247,20 @@ export const Transition: React.FC<{kind: string; at: number}> = ({kind, at}) => 
     return <AbsoluteFill style={{background: C.bg2, borderTop: `8px solid ${C.orange}`, borderBottom: `8px solid ${C.orange}`, height: 700, top: 610, transform: `translateY(${y}px)`}} />;
   }
   if (kind === 'blur') {
-    const o = interpolate(Math.abs(p), [0, 8], [0.75, 0], {extrapolateRight: 'clamp'});
+    const o = interpolate(Math.abs(p), [0, 14], [0.6, 0], {extrapolateRight: 'clamp'});
     return <AbsoluteFill style={{backdropFilter: `blur(${o * 30}px)`, background: `rgba(20,20,20,${o * 0.5})`}} />;
   }
   if (kind === 'iris') {
-    const r = interpolate(p, [-8, 0, 10], [0, 1300, 1300], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-    const o = interpolate(p, [0, 10], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-    return <AbsoluteFill style={{background: `radial-gradient(circle at 50% 50%, rgba(251,70,37,${0.9 * o}) ${r * 0.9}px, transparent ${r}px)`}} />;
+    const r = interpolate(p, [-14, 0, 16], [0, 1300, 1300], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const o = interpolate(p, [0, 16], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    return <AbsoluteFill style={{background: `radial-gradient(circle at 50% 50%, rgba(251,70,37,${0.35 * o}) ${r * 0.9}px, transparent ${r}px)`}} />;
   }
   if (kind === 'flash') {
     const o = interpolate(p, [0, 1, 6], [0, 0.85, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
     return <AbsoluteFill style={{background: `rgba(255,255,255,${o})`}} />;
   }
   if (kind === 'zoom') {
-    const s = interpolate(p, [-8, 0, 10], [0, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const s = interpolate(p, [-14, 0, 16], [0, 0.5, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
     return (
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
         {[0, 1, 2].map((i) => (
@@ -267,11 +270,11 @@ export const Transition: React.FC<{kind: string; at: number}> = ({kind, at}) => 
     );
   }
   if (kind === 'fade') {
-    const o = interpolate(Math.abs(p), [0, 8], [0.7, 0], {extrapolateRight: 'clamp'});
+    const o = interpolate(Math.abs(p), [0, 14], [0.55, 0], {extrapolateRight: 'clamp'});
     return <AbsoluteFill style={{background: `rgba(20,20,20,${o})`}} />;
   }
   if (kind === 'leak') {
-    const x = interpolate(p, [-8, 10], [-900, 1300], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const x = interpolate(p, [-14, 16], [-900, 1300], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
     return <AbsoluteFill style={{background: `radial-gradient(ellipse 500px 1400px at ${x}px 50%, rgba(255,120,70,0.55), transparent 70%)`, mixBlendMode: 'screen'}} />;
   }
   return null;

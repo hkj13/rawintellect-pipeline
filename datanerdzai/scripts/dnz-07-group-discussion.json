@@ -3,7 +3,7 @@
   "title": "Scared of group discussions? Try this",
   "format": "reel",
   "voice": "af_heart",
-  "speed": 1.08,
+  "speed": 0.96,
   "meta": {
     "hook": "Group discussion na bayama? Itha try pannunga.",
     "hookStyle": "bubbles",
@@ -30,7 +30,7 @@
       "emphasis": [
         "Scared"
       ],
-      "pause": 0.9
+      "pause": 0.3
     },
     {
       "text": "Speak early, even with one short point.",
@@ -99,5 +99,6 @@
         "Tag"
       ]
     }
-  ]
+  ],
+  "gap": 0.5
 }

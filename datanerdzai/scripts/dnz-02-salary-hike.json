@@ -3,7 +3,7 @@
   "title": "Want a better package? Do this first",
   "format": "reel",
   "voice": "af_heart",
-  "speed": 1.08,
+  "speed": 0.96,
   "meta": {
     "hook": "Salary hike venuma? Itha first pannunga.",
     "hookStyle": "type",
@@ -33,7 +33,7 @@
         "better",
         "first."
       ],
-      "pause": 0.9
+      "pause": 0.3
     },
     {
       "text": "Step one. Learn one skill the market pays for, like data, AI or cloud.",
@@ -104,5 +104,6 @@
         "UPSKILL"
       ]
     }
-  ]
+  ],
+  "gap": 0.5
 }

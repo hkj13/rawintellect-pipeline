@@ -1,5 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {Field3D, Logo3D} from './three';
 import {Line, Timeline} from '../types';
 import {Background, Bug, Captions, Transition} from './chrome';
 import {Hook} from './hooks';
@@ -10,9 +11,33 @@ import {SCENES} from './scenes';
 export type ReelTimeline = Timeline & {meta: Meta};
 export type ReelProps = {id: string; timeline: ReelTimeline | null};
 
-export const OUTRO_SEC = 2.4;
+export const OUTRO_SEC = 3.2;
 const TRANSITIONS: Record<string, string> = {
-  house: 'whip', boombap: 'push', emotive: 'blur', pop: 'iris', ticking: 'flash', synthwave: 'zoom', lofi: 'fade', cinematic: 'leak',
+  house: 'fade', boombap: 'blur', emotive: 'fade', pop: 'iris', ticking: 'blur', synthwave: 'zoom', lofi: 'fade', cinematic: 'leak',
+};
+
+// Full-bleed stock footage behind a scene: slow push-in, graded toward the brand, and dimmed
+// with gradients so text and captions always read.
+const Footage: React.FC<{src: string; dur: number; dim?: number}> = ({src, dur, dim = 0.5}) => {
+  const frame = useCurrentFrame();
+  const z = interpolate(frame, [0, dur], [1.04, 1.14]);
+  const fade = interpolate(frame, [0, 10, dur - 10, dur], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return (
+    <AbsoluteFill style={{opacity: fade}}>
+      <OffthreadVideo src={staticFile(`dnz-stock/${src}`)} muted style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z})`, filter: 'contrast(1.06) saturate(0.8) brightness(0.92)'}} />
+      <AbsoluteFill style={{background: `rgba(20,20,20,${dim})`}} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(20,20,20,0.85) 0%, rgba(20,20,20,0) 22%, rgba(20,20,20,0) 55%, rgba(20,20,20,0.92) 78%, rgba(20,20,20,0.96) 100%)'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(251,70,37,0.10), transparent 50%)', mixBlendMode: 'screen'}} />
+    </AbsoluteFill>
+  );
+};
+
+// Every scene fades in and out instead of cutting hard.
+const Fade: React.FC<{dur: number; children: React.ReactNode}> = ({dur, children}) => {
+  const frame = useCurrentFrame();
+  const o = interpolate(frame, [0, 9, dur - 9, dur], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const y = interpolate(frame, [0, 12], [18, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  return <AbsoluteFill style={{opacity: o, transform: `translateY(${y}px)`}}>{children}</AbsoluteFill>;
 };
 
 const vtype = (l: Line) => (typeof l.visual === 'string' ? l.visual : l.visual.type);
@@ -105,8 +130,10 @@ const Outro: React.FC<{kind: string; dur: number}> = ({kind, dur}) => {
     <AbsoluteFill style={{background: C.bg, opacity: fadeOut}}>
       <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 40%, rgba(251,70,37,0.22), transparent 55%)'}} />
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', gap: 34, paddingBottom: 160}}>
-        <div style={{transform: logoT, opacity: logoO, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 34}}>
-          <Logo height={330} word={false} />
+        <div style={{transform: logoT, opacity: logoO, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10}}>
+          <div style={{width: 1080, height: 520}}>
+            <Logo3D width={1080} height={520} progress={ease(frame, 0, 20)} turn={interpolate(frame, [0, dur], [-0.55, 0.12], {easing: Easing.out(Easing.cubic)})} />
+          </div>
           <Img src={staticFile('dnz-brand/wordmark-white.png')} style={{width: 640}} />
         </div>
         <div style={{fontFamily: F.head, fontWeight: 800, fontSize: 44, letterSpacing: 4, color: C.white, opacity: ease(frame, 14, 22)}}>
@@ -145,23 +172,34 @@ export const Reel: React.FC<ReelProps> = ({id, timeline}) => {
   const hookEnd = segs[0].to;
   const bugHidden = frame < hookEnd && meta.hookStyle === 'logo' ? 1 : frame >= outroFrom ? 1 : 0;
   // Gentle camera drift so static frames still breathe.
-  const zoom = 1 + 0.015 * Math.sin(frame / 60);
+  const zoom = 1 + 0.01 * Math.sin(frame / 90);
   return (
     <AbsoluteFill style={{background: C.bg}}>
       <AbsoluteFill style={{transform: `scale(${zoom})`}}>
-        <Background kind={meta.bg} />
+        <Field3D variant={meta.music} dim={0.5} />
+        {segs.map((s, i) => {
+          const media = s.lines.map((l) => (typeof l.visual === 'string' ? undefined : (l.visual as any).media)).find(Boolean);
+          const dur = Math.max(1, s.to - s.from);
+          return media ? (
+            <Sequence key={'m' + i} from={Math.max(0, s.from - 6)} durationInFrames={dur + 12}>
+              <Footage src={media} dur={dur + 12} dim={s.type === 'hook' ? 0.35 : 0.55} />
+            </Sequence>
+          ) : null;
+        })}
         {segs.map((s, i) => {
           const Scene = s.type === 'hook' ? null : SCENES[s.type];
+          const dur = Math.max(1, s.to - s.from);
           return (
-            <Sequence key={i} from={s.from} durationInFrames={Math.max(1, s.to - s.from)}>
-              {s.type === 'hook' ? <Hook meta={meta} seg={s} /> : Scene ? <Scene seg={s} /> : null}
+            <Sequence key={i} from={s.from} durationInFrames={dur}>
+              <Fade dur={dur}>{s.type === 'hook' ? <Hook meta={meta} seg={s} /> : Scene ? <Scene seg={s} /> : null}</Fade>
             </Sequence>
           );
         })}
       </AbsoluteFill>
       {segs.slice(1).map((s, i) => <Transition key={i} kind={trans} at={s.from} />)}
       <Bug tag={meta.tag} hidden={bugHidden} />
-      {frame < outroFrom && <Captions lines={lines} top={frame < hookEnd ? 1330 : 1370} small={frame < hookEnd} />}
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, transparent 62%, rgba(10,10,10,0.75) 74%, rgba(10,10,10,0.75) 84%, transparent 92%)', opacity: frame >= hookEnd && frame < outroFrom ? 1 : 0}} />
+      {frame >= hookEnd - 2 && frame < outroFrom && <Captions lines={lines.slice(segs[0].lines.length)} top={1390} />}
       <Sequence from={outroFrom}>
         <Outro kind={meta.outro} dur={durationInFrames - outroFrom} />
         {final && <Captions lines={[contactLine!].map((l) => ({...l, words: l.words.map((w) => ({...w, start: w.start - outroFrom / fps, end: w.end - outroFrom / fps}))}))} top={1500} small />}

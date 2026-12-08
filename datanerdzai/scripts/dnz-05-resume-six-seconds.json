@@ -3,7 +3,7 @@
   "title": "Why recruiters skip your resume",
   "format": "reel",
   "voice": "af_heart",
-  "speed": 1.08,
+  "speed": 0.96,
   "meta": {
     "hook": "Ungal resume ah recruiter 6 seconds la reject pannuvaanga. Why?",
     "hookStyle": "timer",
@@ -32,7 +32,8 @@
       "emphasis": [
         "six",
         "seconds."
-      ]
+      ],
+      "pause": 0.3
     },
     {
       "text": "Mistake one: two long pages and zero projects.",
@@ -100,5 +101,6 @@
         "Follow"
       ]
     }
-  ]
+  ],
+  "gap": 0.5
 }

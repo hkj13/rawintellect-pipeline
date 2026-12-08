@@ -11,10 +11,14 @@
     "@fontsource/anton": "5.3.0",
     "@fontsource/inter": "5.3.0",
     "@fontsource/montserrat": "^5.3.1",
+    "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "4.0.537",
+    "@remotion/three": "^4.0.537",
+    "@types/three": "^0.170.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "remotion": "4.0.537"
+    "remotion": "4.0.537",
+    "three": "^0.170.0"
   },
   "devDependencies": {
     "@types/react": "19.1.8",

@@ -3,7 +3,7 @@
   "title": "Your degree alone won't get you hired",
   "format": "reel",
   "voice": "af_heart",
-  "speed": 1.08,
+  "speed": 0.96,
   "meta": {
     "hook": "College mudichathum job kedaikum nu nenaikireengala?",
     "hookStyle": "slam",
@@ -31,7 +31,7 @@
         "degree",
         "alone"
       ],
-      "pause": 1.0
+      "pause": 0.3
     },
     {
       "text": "Here's what companies actually check.",
@@ -113,5 +113,6 @@
         "DatanerdzAI"
       ]
     }
-  ]
+  ],
+  "gap": 0.5
 }

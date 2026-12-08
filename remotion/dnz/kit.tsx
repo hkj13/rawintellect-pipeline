@@ -46,11 +46,14 @@ export const useLocal = () => {
 
 export const at = (sec: number, segFrom: number, fps: number) => Math.round(sec * fps) - segFrom;
 
-export const pop = (frame: number, fps: number, delay = 0, cfg = {damping: 13, stiffness: 180}) =>
-  spring({frame: frame - delay, fps, config: cfg});
+// Global pacing: every spring and eased move runs SLOW times longer than its nominal length,
+// and springs never overshoot much, so motion reads as calm and deliberate.
+export const SLOW = 1.6;
+export const pop = (frame: number, fps: number, delay = 0, cfg: {damping?: number; stiffness?: number} = {damping: 13, stiffness: 180}) =>
+  spring({frame: (frame - delay) / SLOW, fps, config: {damping: Math.max(cfg.damping ?? 13, 18), stiffness: Math.min(cfg.stiffness ?? 180, 150), mass: 1}});
 
-export const ease = (frame: number, a: number, b: number, from = 0, to = 1, e = Easing.out(Easing.cubic)) =>
-  interpolate(frame, [a, b], [from, to], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e});
+export const ease = (frame: number, a: number, b: number, from = 0, to = 1, e = Easing.inOut(Easing.cubic)) =>
+  interpolate(frame, [a, a + Math.max(1, (b - a) * SLOW)], [from, to], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e});
 
 // A sound effect that starts `from` frames into the current sequence.
 export const Sfx: React.FC<{name: string; from: number; vol?: number; rate?: number}> = ({name, from, vol = 0.5, rate = 1}) =>

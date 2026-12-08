@@ -77,7 +77,7 @@ def main() -> None:
         })
         chunks.append(samples)
         # "pause" gives the viewer time to act, e.g. during an on-screen test.
-        gap = GAP_SECONDS + line.get("pause", 0)
+        gap = script.get("gap", GAP_SECONDS) + line.get("pause", 0)
         chunks.append(np.zeros(int(gap * SAMPLE_RATE), dtype=np.float32))
         t += dur + gap
 
