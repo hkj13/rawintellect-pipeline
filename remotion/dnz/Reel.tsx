@@ -104,7 +104,7 @@ const Outro: React.FC<{kind: string; dur: number}> = ({kind, dur}) => {
     );
     logoO = ease(frame, alt ? 12 : 8, alt ? 18 : 14);
     logoT = `scale(${0.9 + 0.1 * settle})`;
-    sfx = alt ? <>{[0, 3, 6].map((f) => <Sfx key={f} name="swish" from={f} vol={0.35} rate={1 + f / 10} />)}<Sfx name="pop2" from={14} vol={0.3} /></> : <><Sfx name="whip" from={2} vol={0.5} /><Sfx name="impact" from={8} vol={0.4} /></>;
+    sfx = alt ? <>{[0, 3, 6].slice(0, 1).map((f) => <Sfx key={f} name="swish" from={f} vol={0.35} rate={1 + f / 10} />)}<Sfx name="pop2" from={14} vol={0.3} /></> : <><Sfx name="whip" from={2} vol={0.5} /><Sfx name="impact" from={8} vol={0.4} /></>;
   } else if (k === 'split') {
     const s = ease(frame, 0, 12, 0, 1, Easing.inOut(Easing.cubic));
     cover = (

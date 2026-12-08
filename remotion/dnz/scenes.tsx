@@ -41,7 +41,7 @@ const Title: React.FC<P> = ({seg}) => {
         })}
       </div>
       <Sfx name="whip" from={0} vol={0.4} />
-      {words.map((_: any, i: number) => <Sfx key={i} name="stamp" from={4 + i * 4} vol={0.22} rate={1.2 + i * 0.1} />)}
+      {words.slice(0, 1).map((_: any, i: number) => <Sfx key={i} name="stamp" from={4 + i * 4} vol={0.22} rate={1.2 + i * 0.1} />)}
     </Stage>
   );
 };
@@ -84,8 +84,8 @@ const Cards3: React.FC<P> = ({seg}) => {
           </Card>
         );
       })}
-      {seg.lines.map((l, i) => <Sfx key={i} name="whip" from={i === 0 ? 0 : at(l.start, seg.from, fps) - 6} vol={0.35} />)}
-      {seg.lines.map((l, i) => <Sfx key={'c' + i} name="check" from={at(l.start, seg.from, fps) + 4} vol={0.4} />)}
+      {seg.lines.slice(0, 1).map((l, i) => <Sfx key={i} name="whip" from={i === 0 ? 0 : at(l.start, seg.from, fps) - 6} vol={0.35} />)}
+      {seg.lines.slice(0, 1).map((l, i) => <Sfx key={'c' + i} name="check" from={at(l.start, seg.from, fps) + 4} vol={0.4} />)}
     </Stage>
   );
 };
@@ -223,7 +223,7 @@ const Cta: React.FC<P & {style: string}> = ({seg}) => {
             </div>
           );
         })}
-        {fields.map((_, i) => <Sfx key={i} name="pop2" from={4 + i * 5} vol={0.2} rate={0.8 + i * 0.08} />)}
+        {fields.slice(0, 1).map((_, i) => <Sfx key={i} name="pop2" from={4 + i * 5} vol={0.2} rate={0.8 + i * 0.08} />)}
       </Stage>
     );
   }
@@ -272,7 +272,7 @@ const Cta: React.FC<P & {style: string}> = ({seg}) => {
             <Icon name="send" size={48} stroke={2.4} />
           </div>
         </Card>
-        {Array.from({length: word.length}).map((_, i) => <Sfx key={i} name={`key${i % 3}`} from={8 + Math.floor(i / cps)} vol={0.25} />)}
+        {Array.from({length: word.length}).slice(0, 1).map((_, i) => <Sfx key={i} name={`key${i % 3}`} from={8 + Math.floor(i / cps)} vol={0.25} />)}
         <Sfx name="swish" from={sentAt} vol={0.4} />
         {d.kind === 'comment' ? <Sfx name="notif" from={sentAt + 10} vol={0.4} /> : <Sfx name="pop2" from={sentAt} vol={0.4} />}
       </Stage>
@@ -339,8 +339,8 @@ const Stairs: React.FC<P> = ({seg}) => {
           return <Img src={staticFile('dnz-brand/mark-chevron.png')} style={{position: 'absolute', left: x - 330, bottom: y + 10, height: 130, opacity: pop(f, fps, 6), filter: 'brightness(1.6)'}} />;
         })()}
       </div>
-      {seg.lines.map((l, i) => <Sfx key={i} name="boom_soft" from={i === 0 ? 0 : at(l.start, seg.from, fps) - 4} vol={0.45} />)}
-      {seg.lines.map((l, i) => (i ? <Sfx key={'h' + i} name="pop" from={at(l.start, seg.from, fps) + 2} vol={0.3} rate={0.9 + i * 0.15} /> : null))}
+      {seg.lines.slice(0, 1).map((l, i) => <Sfx key={i} name="boom_soft" from={i === 0 ? 0 : at(l.start, seg.from, fps) - 4} vol={0.45} />)}
+      {seg.lines.slice(0, 1).map((l, i) => (i ? <Sfx key={'h' + i} name="pop" from={at(l.start, seg.from, fps) + 2} vol={0.3} rate={0.9 + i * 0.15} /> : null))}
     </Stage>
   );
 };
@@ -373,7 +373,7 @@ const Equation: React.FC<P> = ({seg}) => {
         <Icon name="team" size={60} color={C.orange} />
         <div style={{fontFamily: F.head, fontWeight: 800, fontSize: 44, color: C.white}}>{d.note}</div>
       </div>
-      {[0, 2, 4].map((i) => <Sfx key={i} name={i === 4 ? 'impact' : 'click'} from={i * 5} vol={i === 4 ? 0.4 : 0.45} />)}
+      {[0, 2, 4].slice(0, 1).map((i) => <Sfx key={i} name={i === 4 ? 'impact' : 'click'} from={i * 5} vol={i === 4 ? 0.4 : 0.45} />)}
       <Sfx name="swish" from={noteAt} vol={0.35} />
     </Stage>
   );
@@ -447,7 +447,7 @@ const Loop: React.FC<P> = ({seg}) => {
           </div>
         );
       })}
-      {times.map((t, i) => <Sfx key={i} name="pop2" from={t} vol={0.35} rate={0.9 + i * 0.2} />)}
+      {times.slice(0, 1).map((t, i) => <Sfx key={i} name="pop2" from={t} vol={0.35} rate={0.9 + i * 0.2} />)}
     </Stage>
   );
 };
@@ -484,7 +484,7 @@ const Graph: React.FC<P> = ({seg}) => {
           <H size={44}>Kept going</H>
         </div>
       )}
-      {fails.map((k, i) => <Sfx key={i} name="buzz" from={Math.round(4 + ((k - 0.2) / (pts.length - 1)) * (dur - 14))} vol={0.18} />)}
+      {fails.slice(0, 1).map((k, i) => <Sfx key={i} name="buzz" from={Math.round(4 + ((k - 0.2) / (pts.length - 1)) * (dur - 14))} vol={0.18} />)}
       <Sfx name="riser" from={Math.max(0, dur - 48)} vol={0.3} />
       <Sfx name="success" from={dur - 14} vol={0.3} />
     </Stage>
@@ -552,8 +552,8 @@ const Checklist: React.FC<P> = ({seg}) => {
           </div>
         );
       })}
-      {seg.lines.map((l, i) => <Sfx key={i} name="paper" from={i === 0 ? 0 : at(l.start, seg.from, fps) - 6} vol={0.25} />)}
-      {seg.lines.map((l, i) => <Sfx key={'m' + i} name="check" from={(i === 0 ? 0 : at(l.start, seg.from, fps)) + 6} vol={0.45} rate={1 + i * 0.08} />)}
+      {seg.lines.slice(0, 1).map((l, i) => <Sfx key={i} name="paper" from={i === 0 ? 0 : at(l.start, seg.from, fps) - 6} vol={0.25} />)}
+      {seg.lines.slice(0, 1).map((l, i) => <Sfx key={'m' + i} name="check" from={(i === 0 ? 0 : at(l.start, seg.from, fps)) + 6} vol={0.45} rate={1 + i * 0.08} />)}
     </Stage>
   );
 };
@@ -648,7 +648,7 @@ const Resume: React.FC<P> = ({seg}) => {
       </div>
       <Kicker style={{position: 'absolute', top: 0, width: '100%', textAlign: 'center'}}>Mistake {active + 1}</Kicker>
       <Sfx name="paper" from={0} vol={0.4} />
-      {seg.lines.map((l, i) => <Sfx key={i} name="buzz" from={(i === 0 ? 0 : at(l.start, seg.from, fps)) + 4} vol={0.3} />)}
+      {seg.lines.slice(0, 1).map((l, i) => <Sfx key={i} name="buzz" from={(i === 0 ? 0 : at(l.start, seg.from, fps)) + 4} vol={0.3} />)}
       {start < 0 ? null : null}
     </Stage>
   );
@@ -703,7 +703,7 @@ const Fix: React.FC<P> = ({seg}) => {
           </div>
         );
       })}
-      {times.map((t, i) => <Sfx key={i} name="whip" from={t - 2} vol={0.35} rate={0.9 + i * 0.15} />)}
+      {times.slice(0, 1).map((t, i) => <Sfx key={i} name="whip" from={t - 2} vol={0.35} rate={0.9 + i * 0.15} />)}
       <Sfx name="success" from={times[2] + 6} vol={0.3} />
     </Stage>
   );
@@ -740,7 +740,7 @@ const Chips: React.FC<P> = ({seg}) => {
           </div>
         </div>
       )}
-      {times.map((t, i) => <Sfx key={i} name="pop" from={t - 3} vol={0.35} rate={0.8 + i * 0.12} />)}
+      {times.slice(0, 1).map((t, i) => <Sfx key={i} name="pop" from={t - 3} vol={0.35} rate={0.8 + i * 0.12} />)}
       <Sfx name="drop" from={crossAt} vol={0.5} />
       <Sfx name="stamp" from={crossAt + 4} vol={0.35} />
     </Stage>
@@ -774,7 +774,7 @@ const Deep: React.FC<P> = ({seg}) => {
         <div style={{position: 'absolute', right: 22, top: 700 * drill - 26, width: 52, height: 52, borderRadius: 26, background: C.white, boxShadow: `0 0 30px ${C.orange}`}} />
       </div>
       <Sfx name="whoosh" from={0} vol={0.35} />
-      {layers.map((_, i) => <Sfx key={i} name="click" from={Math.round(10 + ((i + 0.5) / layers.length) * (dur - 16))} vol={0.4} rate={1.2 - i * 0.08} />)}
+      {layers.slice(0, 1).map((_, i) => <Sfx key={i} name="click" from={Math.round(10 + ((i + 0.5) / layers.length) * (dur - 16))} vol={0.4} rate={1.2 - i * 0.08} />)}
     </Stage>
   );
 };
@@ -805,7 +805,7 @@ const Team: React.FC<P> = ({seg}) => {
         One skill. <span style={{color: C.orange}}>Whole team.</span>
       </div>
       <Sfx name="boom_soft" from={0} vol={0.4} />
-      {[0, 1, 2, 3, 4].map((i) => <Sfx key={i} name="pop2" from={teamAt - 8 + i * 3} vol={0.25} rate={0.8 + i * 0.1} />)}
+      {[0, 1, 2, 3, 4].slice(0, 1).map((i) => <Sfx key={i} name="pop2" from={teamAt - 8 + i * 3} vol={0.25} rate={0.8 + i * 0.1} />)}
     </Stage>
   );
 };
@@ -857,7 +857,7 @@ const Table: React.FC<P> = ({seg}) => {
           );
         })}
       </div>
-      {seg.lines.map((l, i) => <Sfx key={i} name="notif" from={i === 0 ? 4 : at(l.start, seg.from, fps)} vol={0.25} rate={1 + i * 0.12} />)}
+      {seg.lines.slice(0, 1).map((l, i) => <Sfx key={i} name="notif" from={i === 0 ? 4 : at(l.start, seg.from, fps)} vol={0.25} rate={1 + i * 0.12} />)}
     </Stage>
   );
 };
@@ -975,7 +975,7 @@ const Bridge: React.FC<P> = ({seg}) => {
         ))}
       </div>
       <div style={{position: 'absolute', top: 870, width: '100%', textAlign: 'center', fontFamily: F.head, fontWeight: 800, fontSize: 38, color: C.dim, opacity: ease(f, 30, 40)}}>project-based training</div>
-      {Array.from({length: planks}).map((_, i) => <Sfx key={i} name="click" from={Math.round(4 + (i * Math.min(dur - 14, 36)) / planks)} vol={0.4} rate={0.8 + i * 0.06} />)}
+      {Array.from({length: planks}).slice(0, 1).map((_, i) => <Sfx key={i} name="click" from={Math.round(4 + (i * Math.min(dur - 14, 36)) / planks)} vol={0.4} rate={0.8 + i * 0.06} />)}
       <Sfx name="whip" from={40} vol={0.4} />
       <Sfx name="impact" from={Math.round(dur - 6)} vol={0.3} />
     </Stage>
@@ -1012,8 +1012,8 @@ const Audience: React.FC<P> = ({seg}) => {
           );
         })}
       </div>
-      {times.map((t, i) => <Sfx key={i} name="swish" from={t} vol={0.35} rate={0.9 + i * 0.1} />)}
-      {[0, 1, 2].map((i) => <Sfx key={'l' + i} name="pop" from={locAt + i * 8} vol={0.25} rate={1 + i * 0.1} />)}
+      {times.slice(0, 1).map((t, i) => <Sfx key={i} name="swish" from={t} vol={0.35} rate={0.9 + i * 0.1} />)}
+      {[0, 1, 2].slice(0, 1).map((i) => <Sfx key={'l' + i} name="pop" from={locAt + i * 8} vol={0.25} rate={1 + i * 0.1} />)}
     </Stage>
   );
 };
