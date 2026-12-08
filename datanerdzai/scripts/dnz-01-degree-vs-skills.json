@@ -25,7 +25,8 @@
     {
       "text": "Think your degree alone will get you hired?",
       "visual": {
-        "type": "hook"
+        "type": "hook",
+        "media": "r1/r1-01-students-walking-campus.mp4"
       },
       "emphasis": [
         "degree",
@@ -38,7 +39,8 @@
       "visual": {
         "type": "title",
         "kicker": "Not just marks",
-        "title": "WHAT COMPANIES CHECK"
+        "title": "WHAT COMPANIES CHECK",
+        "media": "r1/r1-02-team-discussing-project.mp4"
       },
       "emphasis": [
         "actually"
@@ -65,7 +67,8 @@
             "Communication",
             "clear and confident"
           ]
-        ]
+        ],
+        "media": "r1/r1-04-hands-typing-code.mp4"
       },
       "emphasis": [
         "Skills"
@@ -107,7 +110,8 @@
       "visual": {
         "type": "cta",
         "kind": "follow",
-        "label": "Weekly career tips"
+        "label": "Weekly career tips",
+        "media": "r1/r1-05-presenting-meeting-room.mp4"
       },
       "emphasis": [
         "DatanerdzAI"
