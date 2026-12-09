@@ -5,6 +5,7 @@ import {AbsoluteFill, Img, interpolate, random, staticFile, useCurrentFrame, use
 import {C, Card, F, Kicker, Seg, Sfx, at, currentLine, ease, pop, wordTime} from './kit';
 import {Icon} from './icons';
 import {AGENT_SCENES, FollowSaveShare} from './scenes_agents';
+import {NETWORK_SCENES, SaveCommentFollow} from './scenes_network';
 
 type P = {seg: Seg};
 const useT = () => {
@@ -176,6 +177,7 @@ const Cta: React.FC<P & {style: string}> = ({seg}) => {
     );
   }
   if (d.kind === 'fss') return <FollowSaveShare seg={seg} />;
+  if (d.kind === 'scf') return <SaveCommentFollow seg={seg} />;
   if (d.kind === 'follow2') {
     const flip = 16;
     const q = pop(f, fps, flip, {damping: 9, stiffness: 220});
@@ -1072,4 +1074,5 @@ export const SCENES: Record<string, React.FC<any>> = {
   audience: Audience,
   counter: Counter,
   ...AGENT_SCENES,
+  ...NETWORK_SCENES,
 };

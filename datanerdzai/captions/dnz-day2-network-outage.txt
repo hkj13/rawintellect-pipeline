@@ -1,0 +1,29 @@
+Day 2 | The Friday 6 PM network outage (about 71 s)
+Series tag: Real network situations
+
+OPENING LINE (spoken and shown as subtitles)
+Friday, 6 PM. Everyone is leaving. Suddenly, the boss calls: Internet is down.
+
+COVER TEXT
+FRIDAY 6 PM. NETWORK DOWN. 5 STEPS.
+
+CAPTION
+Friday, 6 PM. The internet is down and customers are complaining. What would you do? 🔥
+
+Panic = guessing. Pro = process. The 5 steps a senior engineer used:
+1️⃣ One user or everyone?
+2️⃣ Ping the IP
+3️⃣ Ping the name (if the IP works but the name fails, it's DNS)
+4️⃣ Traceroute to find the breaking hop
+5️⃣ Ask what changed today
+
+15 minutes of guessing vs 5 minutes of process.
+Save this for your next outage, and comment "NETWORK" for the full troubleshooting checklist 👇
+
+#DatanerdzAI #Networking #NetworkEngineer #CCNA #ITSupport #Troubleshooting
+
+FIRST / PINNED COMMENT
+Comment NETWORK and we'll send you the full outage troubleshooting checklist 📋
+
+VOICE-OVER (English, af_heart)
+Friday, 6 PM. Everyone is leaving. Suddenly, the boss calls: Internet is down. Customers are complaining. What will you do? A junior engineer in my team got this exact call. He panicked. Restarted the router. Then the switch. Then the firewall. Still nothing. Fifteen minutes gone, and now even the logs are cleared by the restart. Then his senior came and said one line: Stop guessing. Go layer by layer. So here is what the senior did. Step one: is it only one user, or everyone? That tells you the size of the problem. Step two: ping the IP address. If this works, your connection is fine. Step three: ping the website name. If the IP works but the name fails, the issue is DNS, not the network. Step four: run traceroute. It shows exactly which hop is breaking. Step five, and the most important one: ask what changed today. Many outages come from a recent change, not a random failure. The senior found it in five minutes. Someone had changed a DNS setting that afternoon. One fix, and everything was back. Save this reel for your next outage. Comment NETWORK, and we will send you the full troubleshooting checklist. Follow us.

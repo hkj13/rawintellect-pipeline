@@ -1,0 +1,226 @@
+{
+  "id": "dnz-day2-network-outage",
+  "title": "The Friday 6 PM network outage",
+  "format": "reel",
+  "voice": "af_heart",
+  "speed": 1.1,
+  "gap": 0.26,
+  "meta": {
+    "hookStyle": "timer",
+    "music": "ticking",
+    "outro": "split",
+    "cover": "FRIDAY 6 PM. NETWORK DOWN. 5 STEPS.",
+    "coverHi": [
+      "NETWORK",
+      "DOWN.",
+      "5"
+    ],
+    "bg": "grid",
+    "tag": "Real network situations",
+    "date": "Day 2"
+  },
+  "lines": [
+    {
+      "text": "Friday, 6 PM. Everyone is leaving.",
+      "visual": {
+        "type": "hook",
+        "media": "network/nw-01-leaving-office.mp4"
+      },
+      "emphasis": [
+        "Friday,",
+        "6"
+      ],
+      "pause": 0.15
+    },
+    {
+      "text": "Suddenly, the boss calls: Internet is down. Customers are complaining.",
+      "visual": {
+        "type": "call",
+        "media": "network/nw-02-man-urgent-phone-call.mp4"
+      },
+      "emphasis": [
+        "down.",
+        "complaining."
+      ]
+    },
+    {
+      "text": "What will you do?",
+      "visual": {
+        "type": "call",
+        "q": true,
+        "media": "network/nw-09-wall-clock.mp4"
+      },
+      "emphasis": [
+        "you"
+      ]
+    },
+    {
+      "text": "A junior engineer in my team got this exact call. He panicked.",
+      "visual": {
+        "type": "restart",
+        "step": 0,
+        "media": "network/nw-03-stressed-at-computer.mp4"
+      },
+      "emphasis": [
+        "panicked."
+      ]
+    },
+    {
+      "text": "Restarted the router. Then the switch. Then the firewall. Still nothing.",
+      "visual": {
+        "type": "restart",
+        "step": 1,
+        "media": "network/nw-04-network-cables-rack.mp4"
+      },
+      "emphasis": [
+        "router.",
+        "switch.",
+        "firewall.",
+        "nothing."
+      ]
+    },
+    {
+      "text": "Fifteen minutes gone, and now even the logs are cleared by the restart.",
+      "visual": {
+        "type": "restart",
+        "step": 2,
+        "media": "network/nw-09b-checking-watch.mp4"
+      },
+      "emphasis": [
+        "Fifteen",
+        "logs"
+      ]
+    },
+    {
+      "text": "Then his senior came and said one line: Stop guessing. Go layer by layer.",
+      "visual": {
+        "type": "senior",
+        "media": "network/nw-07-colleague-helping.mp4"
+      },
+      "emphasis": [
+        "Stop",
+        "guessing.",
+        "layer"
+      ]
+    },
+    {
+      "text": "So here is what the senior did.",
+      "visual": {
+        "type": "steps",
+        "n": -1,
+        "media": "network/nw-07b-two-colleagues-laptop.mp4"
+      },
+      "emphasis": [
+        "senior"
+      ]
+    },
+    {
+      "text": "Step one: is it only one user, or everyone? That tells you the size of the problem.",
+      "visual": {
+        "type": "steps",
+        "n": 0,
+        "media": "network/nw-10-support-headset.mp4"
+      },
+      "emphasis": [
+        "one",
+        "everyone?"
+      ]
+    },
+    {
+      "text": "Step two: ping the IP address. If this works, your connection is fine.",
+      "visual": {
+        "type": "steps",
+        "n": 1,
+        "media": "network/nw-08-typing-fast.mp4"
+      },
+      "emphasis": [
+        "ping",
+        "IP"
+      ]
+    },
+    {
+      "text": "Step three: ping the website name. If the IP works but the name fails, the issue is DNS, not the network.",
+      "visual": {
+        "type": "steps",
+        "n": 2,
+        "media": "network/nw-06-code-on-screen.mp4"
+      },
+      "emphasis": [
+        "name.",
+        "DNS,"
+      ]
+    },
+    {
+      "text": "Step four: run traceroute. It shows exactly which hop is breaking.",
+      "visual": {
+        "type": "steps",
+        "n": 3,
+        "media": "network/nw-05-server-room-technician.mp4"
+      },
+      "emphasis": [
+        "traceroute.",
+        "hop"
+      ]
+    },
+    {
+      "text": "Step five, and the most important one: ask what changed today.",
+      "visual": {
+        "type": "steps",
+        "n": 4,
+        "media": "network/nw-01b-busy-open-office.mp4"
+      },
+      "emphasis": [
+        "changed",
+        "today."
+      ]
+    },
+    {
+      "text": "Many outages come from a recent change, not a random failure.",
+      "visual": {
+        "type": "steps",
+        "n": 5
+      },
+      "emphasis": [
+        "recent",
+        "change,"
+      ]
+    },
+    {
+      "text": "The senior found it in five minutes. Someone had changed a DNS setting that afternoon.",
+      "visual": {
+        "type": "result",
+        "step": 0,
+        "media": "network/nw-11b-team-collaboration.mp4"
+      },
+      "emphasis": [
+        "five",
+        "DNS"
+      ]
+    },
+    {
+      "text": "One fix, and everything was back.",
+      "visual": {
+        "type": "result",
+        "step": 1,
+        "media": "network/nw-11-employee-celebrating.mp4"
+      },
+      "emphasis": [
+        "back."
+      ]
+    },
+    {
+      "text": "Save this reel for your next outage. Comment NETWORK, and we will send you the full troubleshooting checklist. Follow us.",
+      "visual": {
+        "type": "cta",
+        "kind": "scf",
+        "word": "NETWORK",
+        "media": "none"
+      },
+      "emphasis": [
+        "Save",
+        "NETWORK,",
+        "Follow"
+      ]
+    }
+  ]
+}
