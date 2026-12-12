@@ -17,7 +17,10 @@ html,body{margin:0;height:100%;background:#211c19;overflow:hidden}
   display:flex;align-items:center;gap:20px;box-shadow:0 18px 40px rgba(232,81,61,.35);cursor:pointer;transition:opacity .35s,transform .35s}
 #replay.show{opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)}
 #replay svg{width:54px;height:54px}
-body.render #replay{display:none}
+body.render #replay,body.render #start{display:none}
+#start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(251,246,238,.55);border:0;cursor:pointer}
+#start span{display:flex;align-items:center;gap:22px;background:#FF6B57;color:#fff;font:800 50px 'Poppins',sans-serif;padding:30px 60px;border-radius:999px;box-shadow:0 18px 40px rgba(232,81,61,.35)}
+#start.hide{display:none}
 </style>
 </head>
 <body>
@@ -50,6 +53,8 @@ body.render #replay{display:none}
   <g id="scMorning" clip-path="url(#irisClip)"></g>
   <g id="capLayer"></g>
 </svg>
+<audio id="snd" preload="auto" src="{{AUDIO}}"></audio>
+<button id="start" aria-label="Play"><span><svg width="44" height="44" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg>Tap to play (sound on)</span></button>
 <button id="replay" aria-label="Replay"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Replay</button>
 </div>
 <script>{{GSAP}}</script>
@@ -67,6 +72,8 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,u)=>a+(b-a)*u;
 let seedV=7; const rnd=()=>{ seedV=(seedV*16807)%2147483647; return seedV/2147483647; };
 window.SFX=[]; const sfx=(t,name,gain)=>window.SFX.push({t:+t.toFixed(3),name,gain:gain||1});
+const LINES={{LINES}}; window.VO=[]; const vo=(t,id)=>{ window.VO.push({t:+t.toFixed(3),id,who:LINES[id].who,dur:LINES[id].dur}); return t+LINES[id].dur; };
+const voActive=(who,T)=>window.VO.some(v=>v.who===who&&T>=v.t+.03&&T<v.t+v.dur-.06);
 const FONT_CAP = "800 76px 'Baloo 2'";
 
 /* ------------------------------------------------------------------ */
@@ -169,7 +176,7 @@ function makeChar(parent, kind, opt){
   const rig={ kind, root, flip, shadow, plan:new Plan(opt.x, opt.f), ground:opt.ground, scale:opt.scale||1, prop, backPack,
     p:{ e:opt.e||0, talk:0, lean:0, tilt:0, sweat:0, bag:0,
         aN:{w:0,x:60,y:-420,sp:0}, aF:{w:0,x:60,y:-420,sp:0} },
-    seed:opt.seed||0, onRender:null, sleeveLen: A?.5:1,
+    seed:opt.seed||0, onRender:null, voWin:opt.voWin||null, sleeveLen: A?.5:1,
     els:{ farArm:{up:q(farArm,'.up'),sl:q(farArm,'.sl'),lo:q(farArm,'.lo'),hd:q(farArm,'.hd')},
           nearArm:{up:q(nearArm,'.up'),sl:q(nearArm,'.sl'),lo:q(nearArm,'.lo'),hd:q(nearArm,'.hd')},
           farLeg:{lg:q(farLeg,'.lg'),sh:q(farLeg,'.sh')}, nearLeg:{lg:q(nearLeg,'.lg'),sh:q(nearLeg,'.sh')},
@@ -231,7 +238,7 @@ function renderRig(r, T){
   const e=Math.round(p.e)||0, br=BROWS[e];
   r.els.browF.setAttribute('transform',`translate(0,${br[0]}) rotate(${br[1]},16,-24)`);
   r.els.browN.setAttribute('transform',`translate(0,${br[0]}) rotate(${br[2]},46,-24)`);
-  const talking=p.talk>.5; const showM = talking ? 'mt' : MOUTH[e];
+  const talking=p.talk>.5 || (r.voWin && T>=r.voWin[0] && T<r.voWin[1] && voActive(r.kind,T)); const showM = talking ? 'mt' : MOUTH[e];
   for(const m of r.els.mouths){ const on=m.classList.contains(showM) || (!talking && e===3 && m.classList.contains('m3t')); m.style.display=on?'':'none'; }
   if(talking){ const o=.35+.65*Math.abs(Math.sin(T*10.5+r.seed)); r.els.mouths.find(m=>m.classList.contains('mt')).setAttribute('transform',`scale(1,${o.toFixed(2)})`); }
   const b=blinkAmt(T,r.seed); const ey=1-.9*b*(e===2?.6:1);
@@ -314,9 +321,9 @@ function buildRoom(){
     <path d="M822,${G} L1002,${G} L1060,${G+60} L780,${G+60}Z" fill="#FFF0D2" opacity="0" class="doorLight"/>`);
   const door=add(S,`<g class="door"><rect x="822" y="${G-546}" width="180" height="546" fill="#E7B98A"/><rect x="842" y="${G-520}" width="140" height="210" rx="10" fill="none" stroke="#D7A472" stroke-width="6"/><rect x="842" y="${G-280}" width="140" height="240" rx="10" fill="none" stroke="#D7A472" stroke-width="6"/><circle cx="846" cy="${G-280}" r="10" fill="#8B6440"/><text x="912" y="${G-430}" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="34" fill="#B98250">B-12</text></g>`);
   const charLayer=grp(S);
-  const arun=makeChar(charLayer,'arun',{x:250,f:1,ground:G,e:EXPR.worried,seed:.3});
+  const arun=makeChar(charLayer,'arun',{x:250,f:1,ground:G,e:EXPR.worried,seed:.3,voWin:[0,12]});
   const pLayer=grp(S,{'clip-path':'url(#roomClip)'});
-  const priya=makeChar(pLayer,'priya',{x:1180,f:-1,ground:G,e:EXPR.happy,seed:1.7});
+  const priya=makeChar(pLayer,'priya',{x:1180,f:-1,ground:G,e:EXPR.happy,seed:1.7,voWin:[0,12]});
   // Priya's laptop
   const lap=add(priya.prop,`<g><g class="lid"><rect x="-6" y="-120" width="150" height="104" rx="10" fill="#3A3F4B"/><rect x="2" y="-112" width="134" height="88" rx="6" fill="#FFF7EF" class="scr"/><circle cx="69" cy="-68" r="9" fill="#FF6B57" opacity=".9"/></g><rect x="-14" y="-18" width="166" height="16" rx="6" fill="#C9CED6"/></g>`);
   priya.p.aN={w:1,x:118,y:-372,sp:0}; priya.p.aF={w:1,x:40,y:-378,sp:0};
@@ -329,7 +336,8 @@ function buildRoom(){
   t=arun.plan.walk(t+.2,430,.5,150);
   tl.to(arun.p,{tilt:5,duration:.5,ease:'sine.inOut',yoyo:true,repeat:5},.4);
   popIn(tag,.2,{origin:'50% 50%'});
-  for(let i=0;i<6;i++) sfx(i+.02,'tick',.55);
+  for(let i=0;i<6;i++) sfx(i+.02,'tick',.45);
+  vo(.5,'A1');
   // ---- Scene 2: Priya enters (6-12)
   tl.to(door,{scaleX:.18,transformOrigin:'100% 50%',duration:.55,ease:'power2.out'},6.0);
   sfx(6.0,'door');
@@ -340,9 +348,9 @@ function buildRoom(){
   tl.set(arun.p,{e:EXPR.surprised},6.55); tl.to(arun.p,{sweat:0,tilt:0,duration:.4},6.6);
   tl.set(arun.p,{e:EXPR.think},8.6);
   // Priya talks
-  tl.set(priya.p,{talk:1},tp+.15); tl.set(priya.p,{talk:0},tp+1.9);
+  vo(8.4,'P1'); vo(10.0,'P2');
   tl.to(priya.p,{tilt:-6,duration:.4,yoyo:true,repeat:1},tp+.2);
-  const b1=bubble(S, 640, 905, 'Full night vendaam!', 'right', 46); popIn(b1, tp+.2,{origin:'100% 100%'}); fadeOut(b1, tp+2.1);
+  const b1=bubble(S, 640, 905, 'Full night vendaam!', 'right', 46); popIn(b1, 8.3,{origin:'100% 100%'}); fadeOut(b1, 9.95);
   // Priya lifts laptop forward and opens glow
   tl.to(priya.p.aN,{x:132,y:-392,duration:.4,ease:'sine.inOut'},10.3); tl.to(priya.p.aF,{x:54,y:-398,duration:.4,ease:'sine.inOut'},10.3);
   tl.set(arun.p,{e:EXPR.happy},10.2);
@@ -415,7 +423,8 @@ function buildLaptop(){
   tl.fromTo(ripple,{attr:{cx:330,cy:792,r:8},opacity:.9},{attr:{r:60},opacity:0,duration:.5,immediateRender:false},18.36);
   tl.fromTo(ring,{opacity:0,scale:1.04,transformOrigin:'50% 50%'},{opacity:1,scale:1,duration:.3},18.4);
   tl.to(trows[0],{scale:1.04,svgOrigin:'540 800',duration:.2,yoyo:true,repeat:1},18.4);
-  tl.fromTo(chat,{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:'back.out(2)'},18.75); sfx(18.75,'blip',.5);
+  tl.fromTo(chat,{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:'back.out(2)'},17.85); sfx(17.85,'blip',.4);
+  vo(12.6,'N1'); vo(15.85,'AI1'); vo(17.95,'AI2');
   return {S};
 }
 
@@ -450,7 +459,7 @@ function buildMess(){
   });
   const lastIn=add(S,`<g opacity="0"><g transform="translate(${X},${restY(4)-90})"><g filter="url(#softS)"><rect x="-120" y="-36" width="240" height="72" rx="36" fill="${C.coral}"/></g><text y="14" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="36" fill="#fff">LAST IN</text><path d="M0,40 L0,62 M-12,50 L0,64 L12,50" stroke="${C.coral}" stroke-width="7" fill="none" stroke-linecap="round"/></g></g>`);
   const firstOut=add(S,`<g opacity="0"><g transform="translate(610,900)"><g filter="url(#softS)"><rect x="-140" y="-36" width="280" height="72" rx="36" fill="${C.ink}"/></g><text y="14" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="36" fill="#fff">FIRST OUT</text></g></g>`);
-  const arun=makeChar(charL,'arun',{x:-150,f:1,ground:G,e:EXPR.neutral,seed:2.2});
+  const arun=makeChar(charL,'arun',{x:-150,f:1,ground:G,e:EXPR.neutral,seed:2.2,voWin:[20,32]});
   // walk in
   const tEnd=arun.plan.walk(23.2,410,.44,165);
   tl.set(arun.root,{opacity:0},0); tl.set(arun.root,{opacity:1},23.1);
@@ -467,12 +476,11 @@ function buildMess(){
   popIn(firstOut,tg+.55,{origin:'50% 50%'}); sfx(tg+.55,'blip',.4);
   const p4=plates[4];
   arun.onRender=({hN,toW,T})=>{ if(hold.v>0){ const w=toW(hN); p4.setAttribute('transform',`translate(${(w.x+rx-16).toFixed(1)},${w.y.toFixed(1)})`); } };
-  popIn(lastIn, 23.25,{origin:'50% 100%'});
-  tl.set(arun.p,{e:EXPR.surprised},tg+.9);
-  const b1=bubble(S,385,880,'Ada!','right',58); popIn(b1,tg+.95,{origin:'100% 100%'}); fadeOut(b1,tg+2.0); sfx(tg+.95,'blip',.4);
-  tl.set(arun.p,{e:EXPR.happy},tg+2.0);
-  const b2=bubble(S,385,880,'Dhinamum plate edukkuren!','left',46); popIn(b2,tg+2.1,{origin:'0% 100%'}); fadeOut(b2,31.45); fadeOut(firstOut,tg+2.0);
-  tl.set(arun.p,{talk:1},tg+2.15); tl.set(arun.p,{talk:0},tg+3.4);
+  popIn(lastIn, 23.35,{origin:'50% 100%'}); vo(20.5,'N2'); vo(23.4,'N2b'); vo(tg+.55,'N2c');
+  tl.set(arun.p,{e:EXPR.surprised},tg+1.3);
+  const b1=bubble(S,385,880,'Ada!','right',58); popIn(b1,tg+1.3,{origin:'100% 100%'}); fadeOut(b1,tg+2.1); vo(tg+1.35,'A2');
+  tl.set(arun.p,{e:EXPR.happy},tg+2.1);
+  const b2=bubble(S,385,880,'Dhinamum plate edukkuren!','left',46); popIn(b2,tg+2.15,{origin:'0% 100%'}); vo(tg+2.2,'A3'); fadeOut(b2,31.45); fadeOut(firstOut,tg+2.0);
   // IN / OUT arrows on stack
   const io=add(S,`<g opacity="0"><path d="M${X+150},${restY(3)-30} v-96" stroke="${C.coral}" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M${X+136},${restY(3)-116} l14,-16 l14,16" stroke="${C.coral}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>`);
   return {S, arun, tg};
@@ -503,9 +511,10 @@ function buildCard(){
   tl.set(S,{opacity:0},0);
   tl.set(S,{opacity:1},31.69);
   sfx(31.7,'whoosh',.7);
-  tl.fromTo(card.querySelector('.hl'),{attr:{width:0}},{attr:{width:136},duration:.45,ease:'power2.out'},33.5);
-  sfx(33.5,'marker',.5);
-  rowsG.forEach((r,i)=>{ const t0=35.2+i*1.75; const mov=r.querySelector('.mov'); const y=1010+i*134;
+  tl.fromTo(card.querySelector('.hl'),{attr:{width:0}},{attr:{width:136},duration:.45,ease:'power2.out'},36.75);
+  sfx(36.75,'marker',.4);
+  vo(32.35,'N3'); vo(34.45,'N3b'); vo(37.75,'N3c'); vo(39.08,'N3d'); vo(40.43,'N3e');
+  rowsG.forEach((r,i)=>{ const t0=[37.65,38.98,40.33][i]; const mov=r.querySelector('.mov'); const y=1010+i*134;
     tl.fromTo(r,{opacity:0,x:-40},{opacity:1,x:0,duration:.4,ease:'power2.out'},t0);
     if(i===0){ tl.fromTo(mov,{y:y+80-26-160,opacity:0},{y:y+80-26,opacity:1,duration:.5,ease:'bounce.out'},t0+.35); sfx(t0+.6,'clink',.45); }
     if(i===1){ tl.fromTo(mov,{y:y+80-26,opacity:1},{y:y+80-26-120,opacity:0,duration:.55,ease:'power2.in'},t0+.5); sfx(t0+.55,'swish',.4); }
@@ -535,27 +544,28 @@ function buildQuiz(){
     ${['3','2','1'].map(n=>`<text class="n${n}" x="0" y="-48" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="150" fill="#fff" opacity="0">${n}</text>`).join('')}</g>`);
   const check=add(S,`<g opacity="0" transform="translate(${X+190},${base-150})"><circle r="52" fill="${C.green}"/><path d="M-24,2 l16,16 l30,-34" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`);
   const charL=grp(S);
-  const arun=makeChar(charL,'arun',{x:205,f:1,ground:G,scale:.8,e:EXPR.think,seed:3.1});
+  const arun=makeChar(charL,'arun',{x:205,f:1,ground:G,scale:.8,e:EXPR.think,seed:3.1,voWin:[42,52.5]});
   arun.p.aN={w:1,x:52,y:-480,sp:0};
   // confetti
   const conf=grp(S); const bits=[];
   for(let i=0;i<26;i++){ const c=[C.coral,C.teal,C.mustard,C.green][i%4]; bits.push(add(conf,`<rect x="-7" y="-4" width="14" height="8" rx="2" fill="${c}" opacity="0"/>`)); }
   // timing 42-52
   tl.fromTo(S,{opacity:0,x:1080},{opacity:1,x:0,duration:.55,ease:'power3.out'},41.7); sfx(41.7,'whoosh',.7);
-  chipEls.forEach((c,i)=>popIn(c,[42.6,43.9,45.5][i],{origin:'50% 50%'}));
-  tl.to(S.querySelector('.arr0'),{opacity:1,duration:.2},43.8); tl.to(S.querySelector('.arr1'),{opacity:1,duration:.2},45.4);
-  tl.fromTo(pA,{x:X,y:yA-560,opacity:0},{x:X,y:yA,opacity:1,duration:.5,ease:'bounce.out'},42.8); sfx(43.05,'clink',.9);
-  tl.fromTo(pB,{x:X,y:yB-560,opacity:0},{x:X,y:yB,opacity:1,duration:.5,ease:'bounce.out'},44.1); sfx(44.35,'clink',.9);
-  tl.fromTo(box,{x:X,y:base-700,opacity:0},{x:X,y:base+2,opacity:1,duration:.45,ease:'power3.in'},44.95); sfx(45.4,'thud',.8);
-  tl.fromTo(pQ,{x:X,y:base-200,opacity:0},{y:base-470,opacity:1,duration:.55,ease:'power2.out'},45.75);
-  tl.to(pQ,{x:X+620,y:base-560,rotation:25,duration:.5,ease:'power2.in'},46.35); sfx(45.8,'swish',.6);
-  tl.set(pB,{opacity:0},45.6);
-  tl.fromTo(q,{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:'back.out(2)'},46.8); sfx(46.8,'blip',.4);
-  tl.set(box.querySelector('.qm'),{opacity:0},47.9);
-  ['3','2','1'].forEach((n,i)=>{ const e=box.querySelector('.n'+n); const t0=47.9+i*.8;
-    tl.fromTo(e,{opacity:1,scale:1.5,transformOrigin:'50% 70%'},{scale:1,duration:.3,ease:'back.out(2)',immediateRender:false},t0); tl.set(e,{opacity:0},t0+.78); sfx(t0,'count',.7); });
-  tl.to(arun.p,{tilt:6,duration:.4,yoyo:true,repeat:3,ease:'sine.inOut'},47.9);
-  const tr=50.35;
+  chipEls.forEach((c,i)=>popIn(c,[44.0,45.15,46.4][i],{origin:'50% 50%'}));
+  tl.to(S.querySelector('.arr0'),{opacity:1,duration:.2},45.05); tl.to(S.querySelector('.arr1'),{opacity:1,duration:.2},46.3);
+  tl.fromTo(pA,{x:X,y:yA-560,opacity:0},{x:X,y:yA,opacity:1,duration:.5,ease:'bounce.out'},44.0); sfx(44.25,'clink',.8);
+  tl.fromTo(pB,{x:X,y:yB-560,opacity:0},{x:X,y:yB,opacity:1,duration:.5,ease:'bounce.out'},45.15); sfx(45.4,'clink',.8);
+  tl.fromTo(box,{x:X,y:base-700,opacity:0},{x:X,y:base+2,opacity:1,duration:.45,ease:'power3.in'},46.0); sfx(46.45,'thud',.7);
+  tl.fromTo(pQ,{x:X,y:base-200,opacity:0},{y:base-470,opacity:1,duration:.55,ease:'power2.out'},46.75);
+  tl.to(pQ,{x:X+620,y:base-560,rotation:25,duration:.5,ease:'power2.in'},47.35); sfx(46.8,'swish',.5);
+  tl.set(pB,{opacity:0},46.5);
+  tl.fromTo(q,{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:'back.out(2)'},47.75);
+  tl.set(box.querySelector('.qm'),{opacity:0},49.45);
+  ['3','2','1'].forEach((n,i)=>{ const e=box.querySelector('.n'+n); const t0=49.45+i*.55;
+    tl.fromTo(e,{opacity:1,scale:1.5,transformOrigin:'50% 70%'},{scale:1,duration:.3,ease:'back.out(2)',immediateRender:false},t0); tl.set(e,{opacity:0},t0+.54); sfx(t0,'count',.7); });
+  tl.to(arun.p,{tilt:6,duration:.4,yoyo:true,repeat:3,ease:'sine.inOut'},48.9);
+  const tr=51.1;
+  vo(42.35,'N4'); vo(44.08,'P3'); vo(45.15,'P4'); vo(46.4,'P5'); vo(47.75,'P6'); vo(49.45,'N4a'); vo(50.0,'N4b'); vo(50.55,'N4c'); vo(tr+.05,'A4');
   tl.to(box,{y:base-760,opacity:0,duration:.5,ease:'power2.in'},tr); sfx(tr,'ding',1);
   tl.fromTo(check,{opacity:0,scale:0,transformOrigin:'50% 50%'},{opacity:1,scale:1,duration:.4,ease:'back.out(3)'},tr+.2);
   tl.set(arun.p,{e:EXPR.happy},tr+.1); tl.to(arun.p.aN,{x:30,y:-640,duration:.3,ease:'back.out(2)'},tr+.1);
@@ -597,9 +607,9 @@ function buildMorning(){
     <text x="58" y="18" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="56" fill="#fff">Comment EXAM</text></g></g>`);
   // timing 52-60
   tl.set($('scMorning'),{opacity:1},0);
-  tl.fromTo($('iris'),{attr:{r:0}},{attr:{r:1250},duration:.9,ease:'power2.inOut'},51.55); sfx(51.6,'rise',.7);
-  tl.fromTo(sun,{attr:{cy:1180}},{attr:{cy:880},duration:4,ease:'sine.out'},51.6); tl.fromTo(sunG,{attr:{cy:1180}},{attr:{cy:880},duration:4,ease:'sine.out'},51.6);
-  popIn(tag,52.4,{origin:'0% 50%'}); fadeOut(tag,54.6);
+  tl.fromTo($('iris'),{attr:{r:0}},{attr:{r:1250},duration:.9,ease:'power2.inOut'},51.9); sfx(51.95,'rise',.6);
+  tl.fromTo(sun,{attr:{cy:1180}},{attr:{cy:880},duration:4,ease:'sine.out'},51.9); tl.fromTo(sunG,{attr:{cy:1180}},{attr:{cy:880},duration:4,ease:'sine.out'},51.9);
+  popIn(tag,52.6,{origin:'0% 50%'}); fadeOut(tag,54.6); vo(52.6,'N5'); vo(55.0,'N6');
   const tEnd=arun.plan.walk(52.3,790,.42,170);
   tl.fromTo(main,{opacity:0,scale:.4,rotation:-8,transformOrigin:'50% 50%'},{opacity:1,scale:1,rotation:0,duration:.6,ease:'back.out(1.8)'},55.0); sfx(55.0,'whoosh',.6);
   dEls.forEach((d,i)=>{ const fromX=i%2? 700 : -500; tl.fromTo(d,{opacity:0,x:fromX,y:-120,rotation:i%2?20:-20},{opacity:1,x:0,y:0,rotation:0,duration:.5,ease:'back.out(1.6)'},55.45+i*.12); sfx(55.45+i*.12,'flick',.35); });
@@ -612,11 +622,11 @@ function buildMorning(){
 /* =========================== CAPTIONS ============================= */
 const CAPS=[
   {t0:.35,t1:5.75,lines:['Naalaikku *exam*.','Onnum padikkala!']},
-  {t0:6.5,t1:11.55,lines:['*Smart-aa* padi!']},
+  {t0:9.9,t1:11.55,lines:['*Smart-aa* padi!']},
   {t0:12.55,t1:19.6,step:1,lines:['*Syllabus + old papers*','upload pannu']},
   {t0:20.4,t1:31.6,step:2,lines:['Stack =','*Last In, First Out*']},
   {t0:32.4,t1:41.6,step:3,lines:['*5-mark answer* kelu']},
-  {t0:42.4,t1:51.5,step:4,lines:['Unnaye *test* pannu']},
+  {t0:42.4,t1:51.85,step:4,lines:['Unnaye *test* pannu']},
   {t0:52.9,t1:61,lines:['30 examples venuma?','Comment *EXAM*']},
 ];
 function buildCaptions(){
@@ -663,12 +673,15 @@ async function boot(){
   const wrap=$('wrap'); const fit=()=>{ const s=Math.min(innerWidth/1080, innerHeight/1920); wrap.style.transform=`translate(-50%,-50%) scale(${s})`; };
   fit(); addEventListener('resize',fit);
   const btn=$('replay');
+  const snd=$('snd'), start=$('start');
+  const playAll=()=>{ tl.restart(); if(snd.getAttribute('src')){ snd.currentTime=0; snd.play().catch(()=>{}); } };
   tl.eventCallback('onComplete',()=>btn.classList.add('show'));
-  btn.addEventListener('click',()=>{ btn.classList.remove('show'); tl.restart(); });
+  btn.addEventListener('click',()=>{ btn.classList.remove('show'); playAll(); });
+  start.addEventListener('click',()=>{ start.classList.add('hide'); playAll(); });
+  gsap.ticker.add(()=>{ if(!snd.paused && tl.isActive() && Math.abs(snd.currentTime-tl.time())>.12) snd.currentTime=tl.time(); });
   window.__seek=(t)=>{ tl.seek(t,false); render(); };
   window.__ready=true;
   tl.seek(0); render();
-  if(!RENDER) tl.play();
 }
 boot();
 </script>

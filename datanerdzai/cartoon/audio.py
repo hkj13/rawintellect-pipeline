@@ -102,8 +102,17 @@ def S(name):
     return np.zeros(10)
 for e in json.load(open('/tmp/reel/sfx.json')):
     add(S(e['name']), e['t'], e['gain'])
-sfx=out
-mix=music*0.55+sfx*0.9
+sfx=out.copy()
+import soundfile as sf
+voice=np.zeros(N); mask=np.zeros(N)
+for v in json.load(open('/tmp/reel/vo.json')):
+    a,sr=sf.read(f"/tmp/tts/l44/{v['id']}.wav"); a=a/ (np.max(np.abs(a))+1e-9)*0.9
+    i=int(v['t']*SR); j=min(N,i+len(a)); voice[i:j]+=a[:j-i]
+    mask[max(0,i-int(.12*SR)):min(N,j+int(.25*SR))]=1
+# smooth duck envelope: music drops to 35% under speech
+k=int(.15*SR); ker=np.ones(k)/k; duck=np.convolve(mask,ker,'same')
+mgain=0.55*(1-0.65*duck)
+mix=music*mgain+sfx*0.6+voice*1.0
 mix=np.tanh(mix*1.1)/np.tanh(1.1)
 mix=mix/np.max(np.abs(mix))*0.89
 st=np.stack([mix,mix],1)
