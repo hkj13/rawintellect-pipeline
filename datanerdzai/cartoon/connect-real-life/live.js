@@ -1,0 +1,11 @@
+const { chromium } = require('playwright');
+(async()=>{ const b=await chromium.launch(); const p=await b.newPage({viewport:{width:540,height:960}});
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file:///tmp/reel2/out.html'); await p.waitForFunction(()=>window.__ready);
+await p.screenshot({path:'live0.png'});
+await p.click('#playVoice'); await p.waitForTimeout(2500);
+console.log('playing', await p.evaluate(()=>tl.time().toFixed(2)), 'voices', await p.evaluate(()=>speechSynthesis.getVoices().length));
+await p.evaluate(()=>{tl.seek(59.6);}); await p.waitForTimeout(1200);
+console.log('replay shown', await p.evaluate(()=>document.getElementById('replay').classList.contains('show')));
+await p.screenshot({path:'live1.png'}); await p.click('#replay'); await p.waitForTimeout(500);
+console.log('after replay t=', await p.evaluate(()=>tl.time().toFixed(2)), 'errors:', errs); await b.close(); })();
