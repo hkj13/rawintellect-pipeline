@@ -12,9 +12,12 @@ const B=[0,7,15,24,33,43,52,60];           // scene boundaries (s)
 
 // ---- voiceover lines (Web Speech in the browser; mouth timing estimate for the silent render)
 const LINES=[];
+const VO_EST=[2.042, 3.07, 2.746, 2.526, 4.003, 3.479, 3.875];
 const VOICE={live:false, speaking:null, cps:14.5, f:null, m:null};
 function line(t,end,who,text,say){
-  const L={t,end,who,text,say:say||text}; L.rate=rateFor(L); L.est=L.say.length/VOICE.cps/L.rate; LINES.push(L);
+  const L={t,end,who,text,say:say||text}; L.rate=rateFor(L); L.est=L.say.length/VOICE.cps/L.rate;
+  if(VO_EST[LINES.length]) L.est=VO_EST[LINES.length];   // real voice-track durations (Kokoro)
+  LINES.push(L);
   tl.call(()=>speak(L),null,t); tl.call(()=>{ if(VOICE.live) stopSpeech(); },null,end-.12);
   return L;
 }
@@ -507,15 +510,22 @@ async function boot(){
   if(RENDER) return;
   const btn=$('replay'), start=$('start'), hasTTS='speechSynthesis' in window;
   if(hasTTS){ pickVoices(); speechSynthesis.onvoiceschanged=pickVoices; }
-  const go=(voice)=>{
-    VOICE.live=voice && hasTTS;
-    if(VOICE.live){ pickVoices(); try{ const u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u); }catch(e){} }
-    start.classList.add('hide'); btn.classList.remove('show'); stopSpeech(); tl.restart();
+  // "Play with voice": the recorded voice track (Arun + Priya, mixed over the music) drives the timeline,
+  // so every line lands exactly in its scene. Web Speech is only a fallback if the audio cannot play.
+  const au=$('vo'); let mode='silent', raf=0;
+  const loop=()=>{ tl.seek(Math.min(60,au.currentTime),false); render(); if(!au.ended && !au.paused) raf=requestAnimationFrame(loop); };
+  au.addEventListener('ended',()=>{ cancelAnimationFrame(raf); tl.seek(60,false); render(); btn.classList.add('show'); });
+  const go=(m)=>{
+    mode=m; start.classList.add('hide'); btn.classList.remove('show'); stopSpeech(); cancelAnimationFrame(raf); VOICE.live=false;
+    if(m==='audio'){ tl.pause(); tl.seek(0,true); render(); au.currentTime=0;
+      au.play().then(()=>{ raf=requestAnimationFrame(loop); }).catch(()=>go(hasTTS?'speech':'silent')); return; }
+    if(m==='speech'){ VOICE.live=true; pickVoices(); try{ const u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u); }catch(e){} }
+    tl.restart();
   };
-  $('playVoice').addEventListener('click',()=>{ if(!hasTTS || !pickVoices()){ $('novoice').style.display='block'; setTimeout(()=>go(true),1400); } else go(true); });
-  $('silent').addEventListener('click',()=>go(false));
-  tl.eventCallback('onComplete',()=>{ stopSpeech(); btn.classList.add('show'); });
-  btn.addEventListener('click',()=>go(VOICE.live));
+  $('playVoice').addEventListener('click',()=>go('audio'));
+  $('silent').addEventListener('click',()=>go('silent'));
+  tl.eventCallback('onComplete',()=>{ if(mode!=='audio'){ stopSpeech(); btn.classList.add('show'); } });
+  btn.addEventListener('click',()=>go(mode));
 }
 boot();
 </script>
